@@ -1,0 +1,140 @@
+{
+  "experiment": "deterministic generic unitary synthesis accuracy audit",
+  "dt": 0.5,
+  "cases": [
+    {
+      "n_sites": 4,
+      "candidate": "A",
+      "basis_order": "occupation integers; q0 is least-significant system qubit; ancilla is q(2L), most significant",
+      "target_unitarity_frobenius_residual_sector": 1.909702858587119e-15,
+      "target_full_matrix_column_ordering_check_max_error": 0.0,
+      "direct_gate_errors_before_transpilation": {
+        "sector_basis_ancilla_zero": 0.0,
+        "sector_basis_ancilla_one": 0.0,
+        "sector_coherent_ancilla_zero": 0.0,
+        "sector_coherent_ancilla_one": 0.0,
+        "outside_sector_ancilla_zero": 0.0,
+        "outside_sector_ancilla_one": 0.0
+      },
+      "transpiler_settings": {
+        "qiskit_version": "2.6.2",
+        "basis_gates": [
+          "rz",
+          "sx",
+          "x",
+          "cx"
+        ],
+        "optimization_level": 1,
+        "seed_transpiler": 42,
+        "approximation_degree": 1.0,
+        "unitary_synthesis_method": "default"
+      },
+      "transpilation_seconds": 4.588033000007272,
+      "resources": {
+        "depth": 432649,
+        "total_gates": 708448,
+        "cz": 0,
+        "cx": 119383,
+        "swap": 0,
+        "active_qubits": 9,
+        "width": 9,
+        "operation_counts": {
+          "rz": 381531,
+          "sx": 207534,
+          "cx": 119383
+        }
+      },
+      "common_global_phase_radians": -2.0281455855528846e-12,
+      "max_sampled_state_error_with_one_common_global_phase": 4.5346696840413415e-13,
+      "max_sampled_state_error_phase_aligned_per_input": 4.4618255721927507e-13,
+      "sampled_state_errors_common_phase": {
+        "sector_basis_ancilla_zero": 4.0833807633757145e-13,
+        "sector_basis_ancilla_one": 3.907502519727408e-13,
+        "sector_coherent_ancilla_zero": 4.3564587256874403e-13,
+        "sector_coherent_ancilla_one": 4.253886186421897e-13,
+        "outside_sector_ancilla_zero": 4.279125625504308e-13,
+        "outside_sector_ancilla_one": 4.5346696840413415e-13
+      },
+      "sampled_state_errors_per_input_phase": {
+        "sector_basis_ancilla_zero": 4.072492844897694e-13,
+        "sector_basis_ancilla_one": 3.905818276174542e-13,
+        "sector_coherent_ancilla_zero": 4.348927635050619e-13,
+        "sector_coherent_ancilla_one": 4.2474423727737233e-13,
+        "outside_sector_ancilla_zero": 4.2769341095662377e-13,
+        "outside_sector_ancilla_one": 4.4618255721927507e-13
+      },
+      "sampled_channel_trace_distances": {
+        "sector_coherent_ancilla_zero": 4.284342948978127e-13
+      },
+      "sample_definition": "two sector basis inputs (ancilla 0 and 1), coherent sector inputs (ancilla 0 and 1), and out-of-sector basis inputs (ancilla 0 and 1)",
+      "not_a_global_operator_norm_bound": true
+    },
+    {
+      "n_sites": 4,
+      "candidate": "B",
+      "basis_order": "occupation integers; q0 is least-significant system qubit; ancilla is q(2L), most significant",
+      "target_unitarity_frobenius_residual_sector": 2.7694474991455904e-15,
+      "target_full_matrix_column_ordering_check_max_error": 0.0,
+      "direct_gate_errors_before_transpilation": {
+        "sector_basis_ancilla_zero": 0.0,
+        "sector_basis_ancilla_one": 0.0,
+        "sector_coherent_ancilla_zero": 0.0,
+        "sector_coherent_ancilla_one": 0.0,
+        "outside_sector_ancilla_zero": 0.0,
+        "outside_sector_ancilla_one": 0.0
+      },
+      "transpiler_settings": {
+        "qiskit_version": "2.6.2",
+        "basis_gates": [
+          "rz",
+          "sx",
+          "x",
+          "cx"
+        ],
+        "optimization_level": 1,
+        "seed_transpiler": 42,
+        "approximation_degree": 1.0,
+        "unitary_synthesis_method": "default"
+      },
+      "transpilation_seconds": 4.706999290996464,
+      "resources": {
+        "depth": 432649,
+        "total_gates": 708448,
+        "cz": 0,
+        "cx": 119383,
+        "swap": 0,
+        "active_qubits": 9,
+        "width": 9,
+        "operation_counts": {
+          "rz": 381531,
+          "sx": 207534,
+          "cx": 119383
+        }
+      },
+      "common_global_phase_radians": 9.289240232967469e-11,
+      "max_sampled_state_error_with_one_common_global_phase": 2.009628207500513e-05,
+      "max_sampled_state_error_phase_aligned_per_input": 2.009628207134096e-05,
+      "sampled_state_errors_common_phase": {
+        "sector_basis_ancilla_zero": 1.1786751349264107e-05,
+        "sector_basis_ancilla_one": 1.3993854581832294e-05,
+        "sector_coherent_ancilla_zero": 1.922442365743811e-05,
+        "sector_coherent_ancilla_one": 2.009628207500513e-05,
+        "outside_sector_ancilla_zero": 6.549088890626324e-08,
+        "outside_sector_ancilla_one": 9.539729582120585e-11
+      },
+      "sampled_state_errors_per_input_phase": {
+        "sector_basis_ancilla_zero": 1.178675134887337e-05,
+        "sector_basis_ancilla_one": 1.3993854581810766e-05,
+        "sector_coherent_ancilla_zero": 1.9224423657301973e-05,
+        "sector_coherent_ancilla_one": 2.009628207134096e-05,
+        "outside_sector_ancilla_zero": 6.54908192836213e-08,
+        "outside_sector_ancilla_one": 4.261856385196516e-13
+      },
+      "sampled_channel_trace_distances": {
+        "sector_coherent_ancilla_zero": 1.022487562260384e-05
+      },
+      "sample_definition": "two sector basis inputs (ancilla 0 and 1), coherent sector inputs (ancilla 0 and 1), and out-of-sector basis inputs (ancilla 0 and 1)",
+      "not_a_global_operator_norm_bound": true
+    }
+  ]
+}

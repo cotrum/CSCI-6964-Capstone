@@ -1,0 +1,1062 @@
+{
+  "experiment": "filtered-jump structure and approximation diagnostics",
+  "exact_reference": "shared energy_filtered_jump with E_destination < E_source - 1e-10",
+  "matrix_convention": "row=output, column=input; ancilla-major blocks; ancilla is most-significant qubit",
+  "svd_approximation": "occupation-basis truncated SVD; exact jump is unchanged reference",
+  "pauli_approximation": "absolute coefficient threshold applied to exact 9/5-qubit ancilla dilation",
+  "cases": [
+    {
+      "n_sites": 2,
+      "system_qubits": 4,
+      "ancilla_qubits": 1,
+      "sector_dimension": 4,
+      "dt": 0.5,
+      "model": {
+        "boundary": "open",
+        "t": 1.0,
+        "U": 4.0,
+        "n_up": 1,
+        "n_down": 1
+      },
+      "exact_jump_structure": {
+        "matrix_shape": [
+          4,
+          4
+        ],
+        "exact_nonzero_count_ieee": 16,
+        "nonzero_count_above_1e-12": 12,
+        "exact_zero_count_ieee": 0,
+        "minimum_nonzero_magnitude_ieee": 2.4924195004983163e-17,
+        "nonzero_magnitude_quantiles": {
+          "0": 2.4924195004983163e-17,
+          "0.1": 9.037798838218496e-17,
+          "0.25": 0.13258252147247745,
+          "0.5": 0.17677669529663675,
+          "0.75": 0.19508252147247762,
+          "0.9": 0.24999999999999978,
+          "0.99": 0.2499999999999999,
+          "1": 0.2499999999999999
+        },
+        "rank_tolerance": 1e-10,
+        "rank_tolerance_definition": "1e-10 * max(largest singular value, 1)",
+        "numerical_rank": 2,
+        "nullity": 2,
+        "singular_values": [
+          0.4999999999999997,
+          0.4999999999999994,
+          4.5082442112409244e-17,
+          3.265315736753314e-17
+        ],
+        "frobenius_norm": 0.7071067811865469,
+        "spectral_norm": 0.4999999999999997,
+        "basis": "occupation basis, ascending integer occupation state",
+        "candidate": "A",
+        "coupling": "n_(site0,up)"
+      },
+      "symmetry_and_blocks": {
+        "commutator_frobenius_with_N_up": 0.0,
+        "commutator_frobenius_with_N_down": 0.0,
+        "commutator_frobenius_with_spatial_reflection": 1.414213562373094,
+        "commutator_frobenius_with_spin_exchange": 0.9999999999999989,
+        "occupation_support_connected_components": 1,
+        "occupation_support_component_sizes": [
+          4
+        ],
+        "energy_basis_strict_lower_triangle_max_abs": 0.0,
+        "jump_squared_frobenius_norm": 9.780369274549626e-17
+      },
+      "pauli_structure": {
+        "n_qubits_including_ancilla": 5,
+        "exact_terms_after_1e-12_simplification": 12,
+        "coefficient_abs_min_max_and_quantiles": {
+          "0": 0.04419417382415918,
+          "0.25": 0.04419417382415918,
+          "0.5": 0.04419417382415919,
+          "0.75": 0.062499999999999944,
+          "0.9": 0.062499999999999944,
+          "0.99": 0.062499999999999944,
+          "1": 0.062499999999999944
+        },
+        "significant_terms_by_absolute_threshold": {
+          "1e-08": 12,
+          "1e-06": 12,
+          "1e-05": 12,
+          "0.0001": 12,
+          "0.001": 12,
+          "0.01": 12
+        },
+        "fully_commuting_groups": 2,
+        "qubitwise_commuting_groups": 7,
+        "pauli_coefficient_imaginary_max": 0.0
+      },
+      "low_rank_approximations": [
+        {
+          "retained_rank": 1,
+          "jump_frobenius_error": 0.4999999999999994,
+          "jump_spectral_error": 0.49999999999999933,
+          "dilation_frobenius_error": 0.7071067811865467,
+          "dilation_spectral_error": 0.49999999999999944,
+          "unitary_spectral_error": 0.3517148417689284,
+          "channel_trace_distance_by_input": {
+            "first_occupation_basis_state": 8.564286544552432e-17,
+            "ground_eigenstate": 8.326672684688677e-17,
+            "coherent_sector_superposition": 0.026709377304220426
+          }
+        },
+        {
+          "retained_rank": 2,
+          "jump_frobenius_error": 4.80299191170847e-16,
+          "jump_spectral_error": 4.3287774351423256e-16,
+          "dilation_frobenius_error": 6.792456301506396e-16,
+          "dilation_spectral_error": 4.3287774351423266e-16,
+          "unitary_spectral_error": 3.1034002148381667e-16,
+          "channel_trace_distance_by_input": {
+            "first_occupation_basis_state": 7.433427029683115e-17,
+            "ground_eigenstate": 8.326672684688677e-17,
+            "coherent_sector_superposition": 7.434275870784739e-17
+          }
+        }
+      ],
+      "pauli_threshold_approximations": [
+        {
+          "absolute_coefficient_threshold": 0.02,
+          "retained_terms": 12,
+          "generator_dilation_frobenius_error": 6.115308629653073e-16,
+          "generator_dilation_spectral_error": 3.111503029998473e-16,
+          "tested_state_channel_trace_distances": {
+            "ground_sector_state": 0.0,
+            "coherent_sector_state": 3.1075639620703913e-16
+          },
+          "tested_state_unitary_output_errors": {
+            "ground_sector_state": 4.6227610976836586e-17,
+            "coherent_sector_state": 2.651347637902923e-16
+          },
+          "tested_state_sector_leakage": {
+            "ground_sector_state": 0.0,
+            "coherent_sector_state": 0.0
+          }
+        },
+        {
+          "absolute_coefficient_threshold": 0.05,
+          "retained_terms": 4,
+          "generator_dilation_frobenius_error": 0.7071067811865469,
+          "generator_dilation_spectral_error": 0.24999999999999994,
+          "tested_state_channel_trace_distances": {
+            "ground_sector_state": 0.0309258324801355,
+            "coherent_sector_state": 0.06744681565169387
+          },
+          "tested_state_unitary_output_errors": {
+            "ground_sector_state": 0.17654660720452284,
+            "coherent_sector_state": 0.17654660720452292
+          },
+          "tested_state_sector_leakage": {
+            "ground_sector_state": 0.0,
+            "coherent_sector_state": 0.0
+          }
+        },
+        {
+          "absolute_coefficient_threshold": 0.1,
+          "retained_terms": 1,
+          "generator_dilation_frobenius_error": 0.9999999999999991,
+          "generator_dilation_spectral_error": 0.4999999999999998,
+          "tested_state_channel_trace_distances": {
+            "ground_sector_state": 0.0,
+            "coherent_sector_state": 0.07247200336814369
+          },
+          "tested_state_unitary_output_errors": {
+            "ground_sector_state": 9.331740867708144e-17,
+            "coherent_sector_state": 0.24869994965876285
+          },
+          "tested_state_sector_leakage": {
+            "ground_sector_state": 0.0,
+            "coherent_sector_state": 0.0
+          }
+        }
+      ],
+      "operator_schmidt_structure_of_ancilla_generator": null
+    },
+    {
+      "n_sites": 2,
+      "system_qubits": 4,
+      "ancilla_qubits": 1,
+      "sector_dimension": 4,
+      "dt": 0.5,
+      "model": {
+        "boundary": "open",
+        "t": 1.0,
+        "U": 4.0,
+        "n_up": 1,
+        "n_down": 1
+      },
+      "exact_jump_structure": {
+        "matrix_shape": [
+          4,
+          4
+        ],
+        "exact_nonzero_count_ieee": 16,
+        "nonzero_count_above_1e-12": 16,
+        "exact_zero_count_ieee": 0,
+        "minimum_nonzero_magnitude_ieee": 0.051776695296636796,
+        "nonzero_magnitude_quantiles": {
+          "0": 0.051776695296636796,
+          "0.1": 0.05177669529663684,
+          "0.25": 0.10669417382415908,
+          "0.5": 0.12499999999999986,
+          "0.75": 0.14330582617584076,
+          "0.9": 0.4999999999999995,
+          "0.99": 0.8017766952966363,
+          "1": 0.8017766952966363
+        },
+        "rank_tolerance": 1e-10,
+        "rank_tolerance_definition": "1e-10 * max(largest singular value, 1)",
+        "numerical_rank": 2,
+        "nullity": 2,
+        "singular_values": [
+          0.9999999999999993,
+          0.707106781186547,
+          2.2963724239000986e-17,
+          0.0
+        ],
+        "frobenius_norm": 1.224744871391588,
+        "spectral_norm": 0.9999999999999993,
+        "basis": "occupation basis, ascending integer occupation state",
+        "candidate": "B",
+        "coupling": "a\u2020_(site0,up)a_(site1,up)+h.c."
+      },
+      "symmetry_and_blocks": {
+        "commutator_frobenius_with_N_up": 0.0,
+        "commutator_frobenius_with_N_down": 0.0,
+        "commutator_frobenius_with_spatial_reflection": 6.065879292198134e-16,
+        "commutator_frobenius_with_spin_exchange": 1.9999999999999982,
+        "occupation_support_connected_components": 1,
+        "occupation_support_component_sizes": [
+          4
+        ],
+        "energy_basis_strict_lower_triangle_max_abs": 0.0,
+        "jump_squared_frobenius_norm": 1.5653810514046908e-16
+      },
+      "pauli_structure": {
+        "n_qubits_including_ancilla": 5,
+        "exact_terms_after_1e-12_simplification": 24,
+        "coefficient_abs_min_max_and_quantiles": {
+          "0": 0.01830582617584077,
+          "0.25": 0.031249999999999972,
+          "0.5": 0.031249999999999976,
+          "0.75": 0.09374999999999992,
+          "0.9": 0.10669417382415913,
+          "0.99": 0.10669417382415913,
+          "1": 0.10669417382415913
+        },
+        "significant_terms_by_absolute_threshold": {
+          "1e-08": 24,
+          "1e-06": 24,
+          "1e-05": 24,
+          "0.0001": 24,
+          "0.001": 24,
+          "0.01": 24
+        },
+        "fully_commuting_groups": 2,
+        "qubitwise_commuting_groups": 13,
+        "pauli_coefficient_imaginary_max": 0.0
+      },
+      "low_rank_approximations": [
+        {
+          "retained_rank": 1,
+          "jump_frobenius_error": 0.7071067811865468,
+          "jump_spectral_error": 0.7071067811865469,
+          "dilation_frobenius_error": 0.999999999999999,
+          "dilation_spectral_error": 0.7071067811865468,
+          "unitary_spectral_error": 0.49480791850904554,
+          "channel_trace_distance_by_input": {
+            "first_occupation_basis_state": 0.21824810999512248,
+            "ground_eigenstate": 8.931168951125561e-17,
+            "coherent_sector_superposition": 0.12411324238279374
+          }
+        },
+        {
+          "retained_rank": 2,
+          "jump_frobenius_error": 3.9818611561891406e-16,
+          "jump_spectral_error": 3.6641776575125793e-16,
+          "dilation_frobenius_error": 5.631202050569296e-16,
+          "dilation_spectral_error": 3.6641776575125783e-16,
+          "unitary_spectral_error": 2.6012828318126507e-16,
+          "channel_trace_distance_by_input": {
+            "first_occupation_basis_state": 1.9416141283626165e-16,
+            "ground_eigenstate": 3.4694469519536136e-17,
+            "coherent_sector_superposition": 7.750075790022164e-17
+          }
+        }
+      ],
+      "pauli_threshold_approximations": [
+        {
+          "absolute_coefficient_threshold": 0.02,
+          "retained_terms": 20,
+          "generator_dilation_frobenius_error": 0.2071067811865474,
+          "generator_dilation_spectral_error": 0.07322330470336312,
+          "tested_state_channel_trace_distances": {
+            "ground_sector_state": 0.0026784314223103098,
+            "coherent_sector_state": 0.03539729041733847
+          },
+          "tested_state_unitary_output_errors": {
+            "ground_sector_state": 0.051770911977105795,
+            "coherent_sector_state": 0.05177091197710584
+          },
+          "tested_state_sector_leakage": {
+            "ground_sector_state": 0.0,
+            "coherent_sector_state": 0.0
+          }
+        },
+        {
+          "absolute_coefficient_threshold": 0.05,
+          "retained_terms": 8,
+          "generator_dilation_frobenius_error": 0.6464466094067258,
+          "generator_dilation_spectral_error": 0.3527318018908366,
+          "tested_state_channel_trace_distances": {
+            "ground_sector_state": 0.07477068302672171,
+            "coherent_sector_state": 0.10442825654556427
+          },
+          "tested_state_unitary_output_errors": {
+            "ground_sector_state": 0.21672078878468437,
+            "coherent_sector_state": 0.16623268649224612
+          },
+          "tested_state_sector_leakage": {
+            "ground_sector_state": 0.0,
+            "coherent_sector_state": 0.0
+          }
+        },
+        {
+          "absolute_coefficient_threshold": 0.1,
+          "retained_terms": 4,
+          "generator_dilation_frobenius_error": 1.2421325286834128,
+          "generator_dilation_spectral_error": 0.5732233047033626,
+          "tested_state_channel_trace_distances": {
+            "ground_sector_state": 0.08833799335053658,
+            "coherent_sector_state": 0.14872602470795934
+          },
+          "tested_state_unitary_output_errors": {
+            "ground_sector_state": 0.3006328917089387,
+            "coherent_sector_state": 0.2929325532209449
+          },
+          "tested_state_sector_leakage": {
+            "ground_sector_state": 0.0,
+            "coherent_sector_state": 0.0
+          }
+        }
+      ],
+      "operator_schmidt_structure_of_ancilla_generator": null
+    },
+    {
+      "n_sites": 4,
+      "system_qubits": 8,
+      "ancilla_qubits": 1,
+      "sector_dimension": 36,
+      "dt": 0.5,
+      "model": {
+        "boundary": "open",
+        "t": 1.0,
+        "U": 4.0,
+        "n_up": 2,
+        "n_down": 2
+      },
+      "exact_jump_structure": {
+        "matrix_shape": [
+          36,
+          36
+        ],
+        "exact_nonzero_count_ieee": 1296,
+        "nonzero_count_above_1e-12": 1260,
+        "exact_zero_count_ieee": 0,
+        "minimum_nonzero_magnitude_ieee": 2.1261068497819366e-17,
+        "nonzero_magnitude_quantiles": {
+          "0": 2.1261068497819366e-17,
+          "0.1": 0.0005338631104142835,
+          "0.25": 0.0017545390768325495,
+          "0.5": 0.005318289668628765,
+          "0.75": 0.014434459800877085,
+          "0.9": 0.07337006696116956,
+          "0.99": 0.2500000000000003,
+          "1": 0.29275833992893446
+        },
+        "rank_tolerance": 1e-10,
+        "rank_tolerance_definition": "1e-10 * max(largest singular value, 1)",
+        "numerical_rank": 32,
+        "nullity": 4,
+        "singular_values": [
+          0.5906595176755798,
+          0.5906595176755797,
+          0.5836846807518656,
+          0.5836846807518654,
+          0.5680010062157868,
+          0.568001006215781,
+          0.5192359781504334,
+          0.5192359781504322,
+          0.4847816807484224,
+          0.48478168074842165,
+          0.47702198795240197,
+          0.47702198795240164,
+          0.318975993626393,
+          0.31897599362639206,
+          0.3092928983363034,
+          0.3092928983363029,
+          0.3082833000351925,
+          0.3082833000351922,
+          0.26126031652067844,
+          0.2612603165206769,
+          0.25023712826235955,
+          0.2502371282623587,
+          0.24496544536558432,
+          0.24496544536558423,
+          0.10973478346593805,
+          0.10973478346593749,
+          0.08939993452588246,
+          0.08939993452588216,
+          0.047697334012638794,
+          0.04769733401263866,
+          6.779113675507036e-05,
+          6.779113675475288e-05,
+          9.121499140455057e-17,
+          5.1476774695893174e-17,
+          4.407159297976736e-17,
+          2.818305951208566e-17
+        ],
+        "frobenius_norm": 2.121320343559642,
+        "spectral_norm": 0.5906595176755798,
+        "basis": "occupation basis, ascending integer occupation state",
+        "candidate": "A",
+        "coupling": "n_(site0,up)"
+      },
+      "symmetry_and_blocks": {
+        "commutator_frobenius_with_N_up": 0.0,
+        "commutator_frobenius_with_N_down": 0.0,
+        "commutator_frobenius_with_spatial_reflection": 3.4641016151377535,
+        "commutator_frobenius_with_spin_exchange": 3.000000000000002,
+        "occupation_support_connected_components": 1,
+        "occupation_support_component_sizes": [
+          36
+        ],
+        "energy_basis_strict_lower_triangle_max_abs": 0.0,
+        "jump_squared_frobenius_norm": 0.464751766000959
+      },
+      "pauli_structure": {
+        "n_qubits_including_ancilla": 9,
+        "exact_terms_after_1e-12_simplification": 2076,
+        "coefficient_abs_min_max_and_quantiles": {
+          "0": 1.0248484237645325e-05,
+          "0.25": 9.489652301316536e-05,
+          "0.5": 0.00028534156305208065,
+          "0.75": 0.000881899970689665,
+          "0.9": 0.002666288753609197,
+          "0.99": 0.011718749999999997,
+          "1": 0.035156249999999986
+        },
+        "significant_terms_by_absolute_threshold": {
+          "1e-08": 2076,
+          "1e-06": 2076,
+          "1e-05": 2076,
+          "0.0001": 1516,
+          "0.001": 448,
+          "0.01": 36
+        },
+        "fully_commuting_groups": 26,
+        "qubitwise_commuting_groups": 587,
+        "pauli_coefficient_imaginary_max": 0.0
+      },
+      "low_rank_approximations": [
+        {
+          "retained_rank": 8,
+          "jump_frobenius_error": 1.3915476158341589,
+          "jump_spectral_error": 0.484781680748422,
+          "dilation_frobenius_error": 1.9679455110006125,
+          "dilation_spectral_error": 0.48478168074842215,
+          "unitary_spectral_error": 0.34111652799250913,
+          "channel_trace_distance_by_input": {
+            "first_occupation_basis_state": 0.026524676548676993,
+            "ground_eigenstate": 4.6904710756156145e-16,
+            "coherent_sector_superposition": 0.060701314533456736
+          }
+        },
+        {
+          "retained_rank": 16,
+          "jump_frobenius_error": 0.7851513830037162,
+          "jump_spectral_error": 0.30828330003519244,
+          "dilation_frobenius_error": 1.1103717343598478,
+          "dilation_spectral_error": 0.3082833000351925,
+          "unitary_spectral_error": 0.21755785603254846,
+          "channel_trace_distance_by_input": {
+            "first_occupation_basis_state": 0.02544444933324239,
+            "ground_eigenstate": 5.26668857747246e-16,
+            "coherent_sector_superposition": 0.02834295261165105
+          }
+        },
+        {
+          "retained_rank": 24,
+          "jump_frobenius_error": 0.21123025949470278,
+          "jump_spectral_error": 0.10973478346593803,
+          "dilation_frobenius_error": 0.29872469776099686,
+          "dilation_spectral_error": 0.10973478346593807,
+          "unitary_spectral_error": 0.07757474498672673,
+          "channel_trace_distance_by_input": {
+            "first_occupation_basis_state": 0.003094467035981761,
+            "ground_eigenstate": 5.427785416189638e-16,
+            "coherent_sector_superposition": 0.004909821558806916
+          }
+        },
+        {
+          "retained_rank": 30,
+          "jump_frobenius_error": 9.587114500746973e-05,
+          "jump_spectral_error": 6.779113675504064e-05,
+          "dilation_frobenius_error": 0.00013558227350980132,
+          "dilation_spectral_error": 6.779113675504064e-05,
+          "unitary_spectral_error": 4.793557249923629e-05,
+          "channel_trace_distance_by_input": {
+            "first_occupation_basis_state": 3.3824632398810112e-06,
+            "ground_eigenstate": 5.858468110023919e-16,
+            "coherent_sector_superposition": 1.3125453575032947e-06
+          }
+        },
+        {
+          "retained_rank": 32,
+          "jump_frobenius_error": 6.438426794514438e-15,
+          "jump_spectral_error": 5.080006684384787e-15,
+          "dilation_frobenius_error": 9.10531049314865e-15,
+          "dilation_spectral_error": 5.080006684384787e-15,
+          "unitary_spectral_error": 3.58586738822527e-15,
+          "channel_trace_distance_by_input": {
+            "first_occupation_basis_state": 1.6715776527225609e-16,
+            "ground_eigenstate": 3.5741045717063927e-16,
+            "coherent_sector_superposition": 1.0777131526657307e-15
+          }
+        }
+      ],
+      "pauli_threshold_approximations": [
+        {
+          "absolute_coefficient_threshold": 0.0001,
+          "retained_terms": 1516,
+          "generator_dilation_frobenius_error": 0.033134721211551185,
+          "generator_dilation_spectral_error": 0.006728385701533746,
+          "tested_state_channel_trace_distances": {
+            "ground_sector_state": 0.00036915584188215814,
+            "coherent_sector_state": 0.0009461442371649048
+          },
+          "tested_state_unitary_output_errors": {
+            "ground_sector_state": 0.003392987522732887,
+            "coherent_sector_state": 0.0024130724027388237
+          },
+          "tested_state_sector_leakage": {
+            "ground_sector_state": 4.181099511156877e-19,
+            "coherent_sector_state": 3.223171177413276e-19
+          }
+        },
+        {
+          "absolute_coefficient_threshold": 0.001,
+          "retained_terms": 448,
+          "generator_dilation_frobenius_error": 0.34224118614990223,
+          "generator_dilation_spectral_error": 0.07069408466568748,
+          "tested_state_channel_trace_distances": {
+            "ground_sector_state": 0.003392159247564667,
+            "coherent_sector_state": 0.01062036545989179
+          },
+          "tested_state_unitary_output_errors": {
+            "ground_sector_state": 0.02470741578535526,
+            "coherent_sector_state": 0.02518394280544625
+          },
+          "tested_state_sector_leakage": {
+            "ground_sector_state": 1.5076677916565607e-19,
+            "coherent_sector_state": 9.50888644616545e-20
+          }
+        },
+        {
+          "absolute_coefficient_threshold": 0.01,
+          "retained_terms": 36,
+          "generator_dilation_frobenius_error": 1.7617050319202179,
+          "generator_dilation_spectral_error": 0.30130691758968725,
+          "tested_state_channel_trace_distances": {
+            "ground_sector_state": 0.022169146560730907,
+            "coherent_sector_state": 0.04732682984736435
+          },
+          "tested_state_unitary_output_errors": {
+            "ground_sector_state": 0.1212759309067046,
+            "coherent_sector_state": 0.12061674687443286
+          },
+          "tested_state_sector_leakage": {
+            "ground_sector_state": 0.0,
+            "coherent_sector_state": 0.0
+          }
+        }
+      ],
+      "operator_schmidt_structure_of_ancilla_generator": [
+        {
+          "left_most_significant_qubits": 1,
+          "numerical_operator_schmidt_rank": 2,
+          "rank_tolerance": 2.121320343559642e-10,
+          "largest_singular_values": [
+            2.121320343559642,
+            2.121320343559641,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "left_most_significant_qubits": 2,
+          "numerical_operator_schmidt_rank": 6,
+          "rank_tolerance": 1.5000000000000005e-10,
+          "largest_singular_values": [
+            1.5000000000000004,
+            1.4999999999999984,
+            1.3912074590845032,
+            1.3912074590845018,
+            0.5608402676231803,
+            0.5608402676231803,
+            5.50874176483996e-15,
+            5.50726228408236e-15
+          ]
+        },
+        {
+          "left_most_significant_qubits": 3,
+          "numerical_operator_schmidt_rank": 20,
+          "rank_tolerance": 1.0606601717798219e-10,
+          "largest_singular_values": [
+            1.0606601717798219,
+            1.0606601717798212,
+            1.060660171779821,
+            1.0606601717798192,
+            0.9755383684031411,
+            0.9755383684031406,
+            0.9755383684031401,
+            0.9755383684031395
+          ]
+        },
+        {
+          "left_most_significant_qubits": 4,
+          "numerical_operator_schmidt_rank": 70,
+          "rank_tolerance": 1.224744871391589e-10,
+          "largest_singular_values": [
+            1.224744871391589,
+            1.2247448713915883,
+            0.9733156064375614,
+            0.9733156064375608,
+            0.6123724356957952,
+            0.612372435695795,
+            0.6123724356957948,
+            0.6123724356957926
+          ]
+        },
+        {
+          "left_most_significant_qubits": 5,
+          "numerical_operator_schmidt_rank": 241,
+          "rank_tolerance": 1.4142135623730938e-10,
+          "largest_singular_values": [
+            1.4142135623730936,
+            1.3229236172536296,
+            0.8280456296506632,
+            0.8280456296506632,
+            0.7071067811865476,
+            0.7071067811865476,
+            0.7071067811865474,
+            0.7071067811865472
+          ]
+        },
+        {
+          "left_most_significant_qubits": 6,
+          "numerical_operator_schmidt_rank": 64,
+          "rank_tolerance": 1.2429739307631867e-10,
+          "largest_singular_values": [
+            1.2429739307631866,
+            1.2429739307631849,
+            1.0918069510950816,
+            1.091806951095081,
+            0.623093354601953,
+            0.6230933546019525,
+            0.6125183393303731,
+            0.6125183393303728
+          ]
+        },
+        {
+          "left_most_significant_qubits": 7,
+          "numerical_operator_schmidt_rank": 16,
+          "rank_tolerance": 1.1567294178962518e-10,
+          "largest_singular_values": [
+            1.1567294178962517,
+            1.1567294178962515,
+            1.1567294178962502,
+            1.1567294178962495,
+            0.7824387494537353,
+            0.782438749453735,
+            0.7824387494537347,
+            0.7824387494537347
+          ]
+        },
+        {
+          "left_most_significant_qubits": 8,
+          "numerical_operator_schmidt_rank": 4,
+          "rank_tolerance": 1.6376777485213685e-10,
+          "largest_singular_values": [
+            1.6376777485213685,
+            1.6376777485213676,
+            1.348336601890632,
+            1.3483366018906318
+          ]
+        }
+      ]
+    },
+    {
+      "n_sites": 4,
+      "system_qubits": 8,
+      "ancilla_qubits": 1,
+      "sector_dimension": 36,
+      "dt": 0.5,
+      "model": {
+        "boundary": "open",
+        "t": 1.0,
+        "U": 4.0,
+        "n_up": 2,
+        "n_down": 2
+      },
+      "exact_jump_structure": {
+        "matrix_shape": [
+          36,
+          36
+        ],
+        "exact_nonzero_count_ieee": 1296,
+        "nonzero_count_above_1e-12": 1192,
+        "exact_zero_count_ieee": 0,
+        "minimum_nonzero_magnitude_ieee": 1.2610342421548298e-18,
+        "nonzero_magnitude_quantiles": {
+          "0": 1.2610342421548298e-18,
+          "0.1": 0.0004691338281765172,
+          "0.25": 0.005729484851821588,
+          "0.5": 0.017487917514574194,
+          "0.75": 0.04033706874936801,
+          "0.9": 0.08001719609772381,
+          "0.99": 0.3771416953921664,
+          "1": 0.9072991646036425
+        },
+        "rank_tolerance": 1.0857723406200737e-10,
+        "rank_tolerance_definition": "1e-10 * max(largest singular value, 1)",
+        "numerical_rank": 32,
+        "nullity": 4,
+        "singular_values": [
+          1.0857723406200737,
+          1.0857723406200628,
+          1.0640598166809212,
+          1.0640598166809188,
+          0.9156576025646,
+          0.9156576025645993,
+          0.882262447646285,
+          0.8822624476462569,
+          0.5951005025544169,
+          0.5951005025544168,
+          0.5829878918204447,
+          0.5829878918203826,
+          0.4510268339800694,
+          0.4510268339800689,
+          0.42632665969770883,
+          0.4263266596976776,
+          0.2933953352347468,
+          0.2933953352347252,
+          0.22235030412495682,
+          0.2223503041248824,
+          0.22180053525176846,
+          0.22180053525176768,
+          0.15030616032299016,
+          0.15030616032298985,
+          0.13487862471946582,
+          0.13487862471940862,
+          0.08849269810181573,
+          0.08849269810181569,
+          0.020243447374969557,
+          0.02024344737496939,
+          0.01950993059644875,
+          0.01950993059643619,
+          7.406055589419855e-17,
+          6.043406756961218e-17,
+          4.6824086055644974e-17,
+          1.6806673891499398e-17
+        ],
+        "frobenius_norm": 3.2376724330940476,
+        "spectral_norm": 1.0857723406200737,
+        "basis": "occupation basis, ascending integer occupation state",
+        "candidate": "B",
+        "coupling": "a\u2020_(site0,up)a_(site1,up)+h.c."
+      },
+      "symmetry_and_blocks": {
+        "commutator_frobenius_with_N_up": 0.0,
+        "commutator_frobenius_with_N_down": 0.0,
+        "commutator_frobenius_with_spatial_reflection": 4.898979485566322,
+        "commutator_frobenius_with_spin_exchange": 4.898979485566323,
+        "occupation_support_connected_components": 1,
+        "occupation_support_component_sizes": [
+          36
+        ],
+        "energy_basis_strict_lower_triangle_max_abs": 0.0,
+        "jump_squared_frobenius_norm": 1.2993111421223051
+      },
+      "pauli_structure": {
+        "n_qubits_including_ancilla": 9,
+        "exact_terms_after_1e-12_simplification": 3904,
+        "coefficient_abs_min_max_and_quantiles": {
+          "0": 1.0639806949087769e-05,
+          "0.25": 0.00025020000496711657,
+          "0.5": 0.000558982488789297,
+          "0.75": 0.0013097176352089433,
+          "0.9": 0.0026742229375814625,
+          "0.99": 0.012937516754507763,
+          "1": 0.04094735462506693
+        },
+        "significant_terms_by_absolute_threshold": {
+          "1e-08": 3904,
+          "1e-06": 3904,
+          "1e-05": 3904,
+          "0.0001": 3400,
+          "0.001": 1240,
+          "0.01": 56
+        },
+        "fully_commuting_groups": 39,
+        "qubitwise_commuting_groups": 1083,
+        "pauli_coefficient_imaginary_max": 0.0
+      },
+      "low_rank_approximations": [
+        {
+          "retained_rank": 8,
+          "jump_frobenius_error": 1.6206916123783774,
+          "jump_spectral_error": 0.5951005025544174,
+          "dilation_frobenius_error": 2.292004058649821,
+          "dilation_spectral_error": 0.5951005025544169,
+          "unitary_spectral_error": 0.41770180069568486,
+          "channel_trace_distance_by_input": {
+            "first_occupation_basis_state": 0.030119777519881756,
+            "ground_eigenstate": 6.692058528406641e-16,
+            "coherent_sector_superposition": 0.07659206533287774
+          }
+        },
+        {
+          "retained_rank": 16,
+          "jump_frobenius_error": 0.6842828878877588,
+          "jump_spectral_error": 0.2933953352347468,
+          "dilation_frobenius_error": 0.9677221405506966,
+          "dilation_spectral_error": 0.29339533523474676,
+          "unitary_spectral_error": 0.20708997945438276,
+          "channel_trace_distance_by_input": {
+            "first_occupation_basis_state": 0.0091813989088024,
+            "ground_eigenstate": 6.033018010895065e-16,
+            "coherent_sector_superposition": 0.03129964256848081
+          }
+        },
+        {
+          "retained_rank": 24,
+          "jump_frobenius_error": 0.2315756272885687,
+          "jump_spectral_error": 0.13487862471946582,
+          "dilation_frobenius_error": 0.32749739282655077,
+          "dilation_spectral_error": 0.13487862471946582,
+          "unitary_spectral_error": 0.09533744721169189,
+          "channel_trace_distance_by_input": {
+            "first_occupation_basis_state": 0.004640981751793696,
+            "ground_eigenstate": 5.752763865210468e-16,
+            "coherent_sector_superposition": 0.008171530597870834
+          }
+        },
+        {
+          "retained_rank": 30,
+          "jump_frobenius_error": 0.027591208450446762,
+          "jump_spectral_error": 0.019509930596448736,
+          "dilation_frobenius_error": 0.03901986119288494,
+          "dilation_spectral_error": 0.019509930596448743,
+          "unitary_spectral_error": 0.013795494827096173,
+          "channel_trace_distance_by_input": {
+            "first_occupation_basis_state": 0.0011408733463789315,
+            "ground_eigenstate": 6.347283530085191e-16,
+            "coherent_sector_superposition": 0.0014431183731571015
+          }
+        },
+        {
+          "retained_rank": 32,
+          "jump_frobenius_error": 5.701847164286128e-15,
+          "jump_spectral_error": 2.6282085373678086e-15,
+          "dilation_frobenius_error": 8.063629590312016e-15,
+          "dilation_spectral_error": 2.6282085373678106e-15,
+          "unitary_spectral_error": 1.976730350905482e-15,
+          "channel_trace_distance_by_input": {
+            "first_occupation_basis_state": 1.3232928910923013e-16,
+            "ground_eigenstate": 3.750233823167167e-16,
+            "coherent_sector_superposition": 9.495662010245012e-16
+          }
+        }
+      ],
+      "pauli_threshold_approximations": [
+        {
+          "absolute_coefficient_threshold": 0.0001,
+          "retained_terms": 3400,
+          "generator_dilation_frobenius_error": 0.02594504380543717,
+          "generator_dilation_spectral_error": 0.0058236793050797315,
+          "tested_state_channel_trace_distances": {
+            "ground_sector_state": 0.00034013119197740666,
+            "coherent_sector_state": 0.0011298922628322629
+          },
+          "tested_state_unitary_output_errors": {
+            "ground_sector_state": 0.0020685265448198956,
+            "coherent_sector_state": 0.0020384742590765226
+          },
+          "tested_state_sector_leakage": {
+            "ground_sector_state": 1.2578195335407709e-18,
+            "coherent_sector_state": 9.811876854426505e-19
+          }
+        },
+        {
+          "absolute_coefficient_threshold": 0.001,
+          "retained_terms": 1240,
+          "generator_dilation_frobenius_error": 0.5669993959654775,
+          "generator_dilation_spectral_error": 0.12299848762931716,
+          "tested_state_channel_trace_distances": {
+            "ground_sector_state": 0.013744703499060177,
+            "coherent_sector_state": 0.02719177742476441
+          },
+          "tested_state_unitary_output_errors": {
+            "ground_sector_state": 0.052464846118933026,
+            "coherent_sector_state": 0.04736513343751032
+          },
+          "tested_state_sector_leakage": {
+            "ground_sector_state": 1.0466335274383571e-18,
+            "coherent_sector_state": 6.579240400637593e-19
+          }
+        },
+        {
+          "absolute_coefficient_threshold": 0.01,
+          "retained_terms": 56,
+          "generator_dilation_frobenius_error": 2.1939341221906585,
+          "generator_dilation_spectral_error": 0.447901419670371,
+          "tested_state_channel_trace_distances": {
+            "ground_sector_state": 0.08269165734563219,
+            "coherent_sector_state": 0.09368026107957983
+          },
+          "tested_state_unitary_output_errors": {
+            "ground_sector_state": 0.23109313611385576,
+            "coherent_sector_state": 0.16009021014158858
+          },
+          "tested_state_sector_leakage": {
+            "ground_sector_state": 0.0,
+            "coherent_sector_state": 0.0
+          }
+        }
+      ],
+      "operator_schmidt_structure_of_ancilla_generator": [
+        {
+          "left_most_significant_qubits": 1,
+          "numerical_operator_schmidt_rank": 2,
+          "rank_tolerance": 3.237672433094044e-10,
+          "largest_singular_values": [
+            3.2376724330940436,
+            3.2376724330940423,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "left_most_significant_qubits": 2,
+          "numerical_operator_schmidt_rank": 8,
+          "rank_tolerance": 2.2502261077393772e-10,
+          "largest_singular_values": [
+            2.250226107739377,
+            2.250226107739372,
+            2.2190320222284963,
+            2.219032022228495,
+            0.5631680711236027,
+            0.5631680711236026,
+            0.4215967932238923,
+            0.42159679322389226
+          ]
+        },
+        {
+          "left_most_significant_qubits": 3,
+          "numerical_operator_schmidt_rank": 32,
+          "rank_tolerance": 1.5704136527363392e-10,
+          "largest_singular_values": [
+            1.570413652736339,
+            1.5704136527363322,
+            1.5704136527363317,
+            1.5704136527363308,
+            1.5356182321169087,
+            1.5356182321169043,
+            1.5356182321169038,
+            1.5356182321169
+          ]
+        },
+        {
+          "left_most_significant_qubits": 4,
+          "numerical_operator_schmidt_rank": 128,
+          "rank_tolerance": 1.9595190538198765e-10,
+          "largest_singular_values": [
+            1.9595190538198766,
+            1.9595190538198721,
+            1.8596154374572234,
+            1.859615437457222,
+            0.8220773698778667,
+            0.8220773698778634,
+            0.8220773698778326,
+            0.8220773698778305
+          ]
+        },
+        {
+          "left_most_significant_qubits": 5,
+          "numerical_operator_schmidt_rank": 238,
+          "rank_tolerance": 2.592176921871349e-10,
+          "largest_singular_values": [
+            2.592176921871349,
+            2.5682667652835645,
+            1.1581165349182512,
+            1.1581165349182505,
+            0.558569387979065,
+            0.4874318719254985,
+            0.48743187192549786,
+            0.48743187192549725
+          ]
+        },
+        {
+          "left_most_significant_qubits": 6,
+          "numerical_operator_schmidt_rank": 64,
+          "rank_tolerance": 2.2379049271785658e-10,
+          "largest_singular_values": [
+            2.237904927178566,
+            2.2379049271785645,
+            1.8077962657328317,
+            1.8077962657328304,
+            0.5552040455906331,
+            0.5552040455906302,
+            0.4475775138730725,
+            0.4475775138730724
+          ]
+        },
+        {
+          "left_most_significant_qubits": 7,
+          "numerical_operator_schmidt_rank": 16,
+          "rank_tolerance": 2.086942796924467e-10,
+          "largest_singular_values": [
+            2.086942796924467,
+            2.0869427969244656,
+            2.0869427969244656,
+            2.086942796924465,
+            0.6230584768721481,
+            0.6230584768721479,
+            0.623058476872141,
+            0.6230584768721361
+          ]
+        },
+        {
+          "left_most_significant_qubits": 8,
+          "numerical_operator_schmidt_rank": 4,
+          "rank_tolerance": 3.044320711816616e-10,
+          "largest_singular_values": [
+            3.044320711816616,
+            3.0443207118166153,
+            1.102104435895939,
+            1.1021044358959333
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Low matrix rank does not itself specify a low-depth circuit.",
+    "Pauli threshold channel errors are measured on stated input states, not worst-case channel distance.",
+    "Operator-Schmidt ranks are mathematical diagnostics, not a tensor-network circuit resource estimate."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "experiment": "candidate B generic synthesis sensitivity to transpiler settings",
+  "qiskit_version": "2.6.2",
+  "basis_gates": [
+    "rz",
+    "sx",
+    "x",
+    "cx"
+  ],
+  "variants": [
+    {
+      "candidate": "B",
+      "optimization_level": 0,
+      "seed_transpiler": 42,
+      "approximation_degree": 1.0,
+      "transpilation_seconds": 4.0626429169933544,
+      "resources": {
+        "depth": 432649,
+        "total_gates": 741215,
+        "cz": 0,
+        "cx": 119383,
+        "swap": 0,
+        "active_qubits": 9,
+        "width": 9,
+        "operation_counts": {
+          "rz": 414298,
+          "sx": 207534,
+          "cx": 119383
+        }
+      },
+      "sampled_errors_with_one_common_phase": {
+        "sector_basis_ancilla_one": 1.3993854581894409e-05,
+        "sector_coherent_ancilla_zero": 2.4400863605257483e-05,
+        "outside_sector_ancilla_zero": 6.549081903033112e-08
+      },
+      "channel_trace_distance_coherent_sector_input": 1.4318381022559962e-05,
+      "not_a_global_operator_norm_bound": true
+    },
+    {
+      "candidate": "B",
+      "optimization_level": 1,
+      "seed_transpiler": 43,
+      "approximation_degree": 1.0,
+      "transpilation_seconds": 3.0672900839999784,
+      "resources": {
+        "depth": 432649,
+        "total_gates": 708448,
+        "cz": 0,
+        "cx": 119383,
+        "swap": 0,
+        "active_qubits": 9,
+        "width": 9,
+        "operation_counts": {
+          "rz": 381531,
+          "sx": 207534,
+          "cx": 119383
+        }
+      },
+      "sampled_errors_with_one_common_phase": {
+        "sector_basis_ancilla_one": 1.399385458198435e-05,
+        "sector_coherent_ancilla_zero": 2.4400863603388742e-05,
+        "outside_sector_ancilla_zero": 6.549081929549847e-08
+      },
+      "channel_trace_distance_coherent_sector_input": 1.4318381020476711e-05,
+      "not_a_global_operator_norm_bound": true
+    }
+  ]
+}
