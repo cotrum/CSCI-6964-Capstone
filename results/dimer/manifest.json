@@ -1,0 +1,571 @@
+{
+  "backend": "ibm_rensselaer",
+  "instance_name": "CSCI-4620-dedicated",
+  "tags": [
+    "qcog-f26-lindblad-cotrum-azizm2",
+    "qcog-f26-lindblad-cotrum-azizm2-dimer"
+  ],
+  "shots": 4096,
+  "suite": "dimer",
+  "seed": 6964,
+  "optimization_level": 2,
+  "options": {
+    "environment": {
+      "job_tags": [
+        "qcog-f26-lindblad-cotrum-azizm2",
+        "qcog-f26-lindblad-cotrum-azizm2-dimer"
+      ]
+    },
+    "twirling": {
+      "enable_gates": false,
+      "enable_measure": false
+    },
+    "dynamical_decoupling": {
+      "enable": false
+    }
+  },
+  "versions": {
+    "qiskit": "2.6.2",
+    "qiskit-aer": "0.18.2",
+    "qiskit-ibm-runtime": "0.51.0"
+  },
+  "prepared_utc": "2026-12-10T05:47:03.154486+00:00",
+  "circuits": [
+    {
+      "case": {
+        "family": "dimer",
+        "sites": 2,
+        "protocol": "reused",
+        "rounds": 0,
+        "basis": "energy",
+        "synthesis": "ladder"
+      },
+      "key": "dimer_2_reused_0_energy_ladder",
+      "logical_width": 3,
+      "initial_layout": [
+        31,
+        41,
+        30
+      ],
+      "final_layout": [
+        31,
+        41,
+        30
+      ],
+      "logical": {
+        "depth": 3,
+        "operations": {
+          "x": 1,
+          "unitary": 1,
+          "measure": 2
+        },
+        "two_qubit": 1,
+        "entangling_support": [
+          0,
+          1
+        ],
+        "multi_qubit": 0
+      },
+      "isa": {
+        "depth": 16,
+        "operations": {
+          "rz": 8,
+          "sx": 9,
+          "cz": 3,
+          "measure": 2
+        },
+        "two_qubit": 3,
+        "entangling_support": [
+          31,
+          41
+        ],
+        "multi_qubit": 0
+      },
+      "compile_cpu_s": 0.228034815,
+      "compile_wall_s": 0.8287566930011963
+    },
+    {
+      "case": {
+        "family": "dimer",
+        "sites": 2,
+        "protocol": "reused",
+        "rounds": 1,
+        "basis": "energy",
+        "synthesis": "ladder"
+      },
+      "key": "dimer_2_reused_1_energy_ladder",
+      "logical_width": 3,
+      "initial_layout": [
+        31,
+        41,
+        30
+      ],
+      "final_layout": [
+        31,
+        30,
+        40
+      ],
+      "logical": {
+        "depth": 7,
+        "operations": {
+          "x": 1,
+          "unitary": 4,
+          "reset": 1,
+          "measure": 2
+        },
+        "two_qubit": 2,
+        "entangling_support": [
+          0,
+          1,
+          2
+        ],
+        "multi_qubit": 2
+      },
+      "isa": {
+        "depth": 156,
+        "operations": {
+          "rz": 95,
+          "sx": 119,
+          "cz": 44,
+          "x": 4,
+          "reset": 1,
+          "measure": 2
+        },
+        "two_qubit": 44,
+        "entangling_support": [
+          30,
+          31,
+          40,
+          41
+        ],
+        "multi_qubit": 0
+      },
+      "compile_cpu_s": 0.023415550999999812,
+      "compile_wall_s": 0.02317354800106841
+    },
+    {
+      "case": {
+        "family": "dimer",
+        "sites": 2,
+        "protocol": "reused",
+        "rounds": 2,
+        "basis": "energy",
+        "synthesis": "ladder"
+      },
+      "key": "dimer_2_reused_2_energy_ladder",
+      "logical_width": 3,
+      "initial_layout": [
+        31,
+        41,
+        30
+      ],
+      "final_layout": [
+        30,
+        40,
+        31
+      ],
+      "logical": {
+        "depth": 11,
+        "operations": {
+          "x": 1,
+          "unitary": 7,
+          "reset": 3,
+          "measure": 2
+        },
+        "two_qubit": 3,
+        "entangling_support": [
+          0,
+          1,
+          2
+        ],
+        "multi_qubit": 4
+      },
+      "isa": {
+        "depth": 297,
+        "operations": {
+          "rz": 187,
+          "sx": 230,
+          "cz": 84,
+          "x": 6,
+          "reset": 3,
+          "measure": 2
+        },
+        "two_qubit": 84,
+        "entangling_support": [
+          30,
+          31,
+          40,
+          41
+        ],
+        "multi_qubit": 0
+      },
+      "compile_cpu_s": 0.019917151000000022,
+      "compile_wall_s": 0.019471782998152776
+    },
+    {
+      "case": {
+        "family": "dimer",
+        "sites": 2,
+        "protocol": "reused",
+        "rounds": 4,
+        "basis": "energy",
+        "synthesis": "ladder"
+      },
+      "key": "dimer_2_reused_4_energy_ladder",
+      "logical_width": 3,
+      "initial_layout": [
+        31,
+        41,
+        30
+      ],
+      "final_layout": [
+        31,
+        41,
+        30
+      ],
+      "logical": {
+        "depth": 19,
+        "operations": {
+          "x": 1,
+          "unitary": 13,
+          "reset": 7,
+          "measure": 2
+        },
+        "two_qubit": 5,
+        "entangling_support": [
+          0,
+          1,
+          2
+        ],
+        "multi_qubit": 8
+      },
+      "isa": {
+        "depth": 585,
+        "operations": {
+          "rz": 366,
+          "sx": 462,
+          "cz": 176,
+          "x": 13,
+          "reset": 7,
+          "measure": 2
+        },
+        "two_qubit": 176,
+        "entangling_support": [
+          30,
+          31,
+          40,
+          41
+        ],
+        "multi_qubit": 0
+      },
+      "compile_cpu_s": 0.016914236000000082,
+      "compile_wall_s": 0.01593501499883132
+    },
+    {
+      "case": {
+        "family": "dimer",
+        "sites": 2,
+        "protocol": "reused",
+        "rounds": 5,
+        "basis": "energy",
+        "synthesis": "ladder"
+      },
+      "key": "dimer_2_reused_5_energy_ladder",
+      "logical_width": 3,
+      "initial_layout": [
+        31,
+        41,
+        30
+      ],
+      "final_layout": [
+        31,
+        41,
+        30
+      ],
+      "logical": {
+        "depth": 23,
+        "operations": {
+          "x": 1,
+          "unitary": 16,
+          "reset": 9,
+          "measure": 2
+        },
+        "two_qubit": 6,
+        "entangling_support": [
+          0,
+          1,
+          2
+        ],
+        "multi_qubit": 10
+      },
+      "isa": {
+        "depth": 729,
+        "operations": {
+          "rz": 454,
+          "sx": 576,
+          "cz": 220,
+          "x": 15,
+          "reset": 9,
+          "measure": 2
+        },
+        "two_qubit": 220,
+        "entangling_support": [
+          30,
+          31,
+          40,
+          41
+        ],
+        "multi_qubit": 0
+      },
+      "compile_cpu_s": 0.022128797000000144,
+      "compile_wall_s": 0.020913729000312742
+    },
+    {
+      "case": {
+        "family": "dimer",
+        "sites": 2,
+        "protocol": "joint",
+        "rounds": 1,
+        "basis": "energy",
+        "synthesis": "ladder"
+      },
+      "key": "dimer_2_joint_1_energy_ladder",
+      "logical_width": 4,
+      "initial_layout": [
+        31,
+        41,
+        30,
+        40
+      ],
+      "final_layout": [
+        30,
+        40,
+        31,
+        41
+      ],
+      "logical": {
+        "depth": 5,
+        "operations": {
+          "x": 1,
+          "unitary": 3,
+          "measure": 2
+        },
+        "two_qubit": 2,
+        "entangling_support": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "multi_qubit": 1
+      },
+      "isa": {
+        "depth": 512,
+        "operations": {
+          "sx": 396,
+          "rz": 320,
+          "cz": 149,
+          "x": 9,
+          "measure": 2
+        },
+        "two_qubit": 149,
+        "entangling_support": [
+          30,
+          31,
+          40,
+          41
+        ],
+        "multi_qubit": 0
+      },
+      "compile_cpu_s": 0.019503212000000048,
+      "compile_wall_s": 0.018359450998104876
+    },
+    {
+      "case": {
+        "family": "dimer",
+        "sites": 2,
+        "protocol": "joint",
+        "rounds": 2,
+        "basis": "energy",
+        "synthesis": "ladder"
+      },
+      "key": "dimer_2_joint_2_energy_ladder",
+      "logical_width": 4,
+      "initial_layout": [
+        31,
+        41,
+        30,
+        40
+      ],
+      "final_layout": [
+        41,
+        31,
+        40,
+        30
+      ],
+      "logical": {
+        "depth": 7,
+        "operations": {
+          "x": 1,
+          "unitary": 5,
+          "reset": 2,
+          "measure": 2
+        },
+        "two_qubit": 3,
+        "entangling_support": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "multi_qubit": 2
+      },
+      "isa": {
+        "depth": 1026,
+        "operations": {
+          "sx": 791,
+          "rz": 638,
+          "cz": 297,
+          "x": 15,
+          "reset": 2,
+          "measure": 2
+        },
+        "two_qubit": 297,
+        "entangling_support": [
+          30,
+          31,
+          40,
+          41
+        ],
+        "multi_qubit": 0
+      },
+      "compile_cpu_s": 0.02464111499999988,
+      "compile_wall_s": 0.023030191001453204
+    },
+    {
+      "case": {
+        "family": "dimer",
+        "sites": 2,
+        "protocol": "joint",
+        "rounds": 4,
+        "basis": "energy",
+        "synthesis": "ladder"
+      },
+      "key": "dimer_2_joint_4_energy_ladder",
+      "logical_width": 4,
+      "initial_layout": [
+        31,
+        41,
+        30,
+        40
+      ],
+      "final_layout": [
+        30,
+        31,
+        41,
+        40
+      ],
+      "logical": {
+        "depth": 11,
+        "operations": {
+          "x": 1,
+          "unitary": 9,
+          "reset": 6,
+          "measure": 2
+        },
+        "two_qubit": 5,
+        "entangling_support": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "multi_qubit": 4
+      },
+      "isa": {
+        "depth": 2040,
+        "operations": {
+          "sx": 1572,
+          "rz": 1271,
+          "cz": 585,
+          "x": 33,
+          "reset": 6,
+          "measure": 2
+        },
+        "two_qubit": 585,
+        "entangling_support": [
+          30,
+          31,
+          40,
+          41
+        ],
+        "multi_qubit": 0
+      },
+      "compile_cpu_s": 0.04198561199999995,
+      "compile_wall_s": 0.037534761999268085
+    },
+    {
+      "case": {
+        "family": "dimer",
+        "sites": 2,
+        "protocol": "joint",
+        "rounds": 5,
+        "basis": "energy",
+        "synthesis": "ladder"
+      },
+      "key": "dimer_2_joint_5_energy_ladder",
+      "logical_width": 4,
+      "initial_layout": [
+        31,
+        41,
+        30,
+        40
+      ],
+      "final_layout": [
+        30,
+        31,
+        41,
+        40
+      ],
+      "logical": {
+        "depth": 13,
+        "operations": {
+          "x": 1,
+          "unitary": 11,
+          "reset": 8,
+          "measure": 2
+        },
+        "two_qubit": 6,
+        "entangling_support": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "multi_qubit": 5
+      },
+      "isa": {
+        "depth": 2542,
+        "operations": {
+          "sx": 1975,
+          "rz": 1579,
+          "cz": 739,
+          "x": 44,
+          "reset": 8,
+          "measure": 2
+        },
+        "two_qubit": 739,
+        "entangling_support": [
+          30,
+          31,
+          40,
+          41
+        ],
+        "multi_qubit": 0
+      },
+      "compile_cpu_s": 0.06664986299999986,
+      "compile_wall_s": 0.06044927000039024
+    }
+  ],
+  "job_id": "dcd3pm4o4aoc73fgvq2g"
+}

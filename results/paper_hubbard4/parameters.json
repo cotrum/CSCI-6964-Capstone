@@ -1,0 +1,41 @@
+{
+  "doi": "10.1103/PhysRevResearch.6.033147",
+  "figure": 6,
+  "source_code_revision": "9bb53fddfc7cfb1284ad1c201698fa6870e5707d",
+  "sites": 4,
+  "particles": [
+    2,
+    2
+  ],
+  "initial_state": "U=0 ground state projected orthogonal to the U=4 ground state",
+  "hamiltonian": "open chain, unshifted on-site interaction U n_up n_down",
+  "hopping": 1,
+  "interaction": 4,
+  "ground_energy": -1.953145308684548,
+  "spectral_gap": 0.5402466127654553,
+  "bandwidth": 9.953145308684554,
+  "filter_cutoff": 9.25503257559658,
+  "filter_nodes": 293,
+  "filter_spacing": 0.06339063407942863,
+  "stopping_time": 100,
+  "schemes": {
+    "small_step": {
+      "step": 0.025,
+      "segments": 1
+    },
+    "discrete": {
+      "step": 0.5,
+      "segments": 2
+    }
+  },
+  "trajectories_per_scheme": 100,
+  "seed": 1,
+  "kraus_completeness_residual": {
+    "small_step": 1.331931068054219e-12,
+    "discrete": 2.5285551741767702e-12
+  },
+  "figure_tolerances": {
+    "energy": 0.01,
+    "ground_population": 0.002
+  }
+}

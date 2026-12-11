@@ -1,2 +1,5 @@
 detailed-proposal.pdf
 project-teaching.ipynb
+__pycache__/
+.venv/
+.ipynb_checkpoints/

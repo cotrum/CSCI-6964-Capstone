@@ -1,0 +1,328 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\makeatletter
+\let\rowinput\@@input
+\makeatother
+\pagestyle{plain}
+\begin{document}
+
+\title{Compilation Cost Limits Single-Ancilla Dissipative Ground-State Preparation of a 40-Qubit Fermi--Hubbard Chain}
+\author{
+\begin{tabular}{cc}
+\parbox[t]{0.39\textwidth}{\centering
+\textbf{Muhammad Talha Aziz}\\
+\textit{Rensselaer Polytechnic Institute}\\
+Troy, NY, United States\\
+RPI user ID: azizm2}
+&
+\parbox[t]{0.39\textwidth}{\centering
+\textbf{Mary Cotrupi}\\
+\textit{Rensselaer Polytechnic Institute}\\
+Troy, NY, United States\\
+RPI user ID: cotrum}
+\end{tabular}
+}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+Dissipative ground-state preparation drives a quantum system toward its ground state by coupling it to an ancilla that absorbs energy only through downward transitions and is reset after each interaction. The approach requires neither a variational optimizer nor an initial state with large ground-state overlap. We evaluate how much of this behavior is retained after compilation and execution on RPI's 120-qubit IBM Quantum System One. We implemented the single-ancilla Lindblad algorithm of Ding, Chen and Lin for the half-filled Fermi--Hubbard model on an exactly solvable two-site dimer and on connected chains of 4 to 20 sites (8 to 40 system qubits and up to two bath qubits). Five hardware jobs executed 81 circuits and returned 331,776 shots. On the dimer, the ideal one- and two-bath channels differ by 0.2 percentage points in ground-state population, yet the measured round-four populations were $58.8\pm0.8\%$ and $37.1\pm0.8\%$, respectively; the two-bath circuit required 585 CZ gates against 176. On the 40-qubit chain the ordering reversed: a joint two-bath implementation shared one filter evolution, reduced native depth from 261 to 150, and lowered the measured energy by $1.78\pm0.17$ hopping units relative to sequential bath reuse. Across all 24 chain circuits, a normalized measure of the deviation from simulation correlates with the logarithm of the routed CZ count ($r=0.87$). The circuit implementing the most accurate filter (3,103 CZ gates) produced an energy consistent with uniformly random bit strings. These results indicate that, on current hardware, the compiled cost of a single dissipative step, rather than the number of steps, limits the attainable state quality.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Fermi--Hubbard model, Lindblad dynamics, dissipative state preparation, ancilla reuse, dynamic circuits, quantum hardware benchmarking
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Most ground-state algorithms proposed for near-term quantum computers are variational. A parameterized circuit prepares a trial state, its energy is estimated from measurements, and a classical optimizer updates the parameters. This loop is costly in measurements, can stall in barren plateaus or local minima, and is limited by the expressivity of the ansatz. Dissipative state preparation follows a different principle \cite{verstraete2009}. The system is coupled to an auxiliary bath through a jump operator that lowers its energy, and the bath is reset after each interaction so that the removed energy is discarded. Strictly energy-lowering jumps leave the ground state stationary. Convergence from a given input also depends on which energy levels and symmetry sectors the coupling connects \cite{ding2024}.
+
+Ding, Chen and Lin showed that one ancilla qubit suffices for this purpose \cite{ding2024}. Their construction filters a simple local coupling in the frequency domain so that only energy-lowering transitions remain, and implements the resulting jump as a unitary on the system and one bath qubit followed by a reset. The algorithm was formulated for early fault-tolerant devices. RPI's dedicated IBM Quantum System One, \emph{ibm\_rensselaer}, provides mid-circuit measurement and reset, enough qubits for a 40-orbital chain, and the repeated access needed for matched comparisons, but no error correction \cite{preskill2018}. These properties make it a suitable platform for the following research question:
+
+\emph{When a dissipative ground-state algorithm is compiled for a noisy superconducting processor, which design choices reduce the measured energy, and which improve only the ideal channel?}
+
+We examine three design choices on the Fermi--Hubbard model \cite{hubbard1963}: (i) \emph{bath width}, a single bath reused with a reset versus two baths acting simultaneously; (ii) \emph{filter accuracy}, a two-tap filter versus a nine-node discretization of the filter of \cite{ding2024}; and (iii) \emph{gate decomposition}, a CNOT ladder versus a measurement-and-feedforward decomposition of the three-body bath interactions \cite{moflic,cotrupi}. Each hardware circuit is paired with a noiseless simulation of the identical circuit and, where applicable, with a control circuit that performs the same coherent evolution without a bath.
+
+\begin{table}[t]
+\caption{Hardware experiments and participating logical qubits}\label{tab:design}
+\centering\footnotesize
+\begin{tabular}{@{}lll@{}}\hline
+Experiment & Qubits & Comparison \\ \hline
+Encoded dimer & 2 sys.\ + 1--2 bath & Bath width over 5 rounds \\
+Two-tap chains & 8--40 sys.\ + 0--2 bath & Size, bath width, controls \\
+Nine-node chains & 8--40 sys.\ + 0--1 bath & Filter accuracy vs.\ cost \\
+Dynamic decomposition & 8 sys.\ + 1 bath + 2 links & Ladder vs.\ feedforward \\ \hline
+\end{tabular}\end{table}
+
+Table~\ref{tab:design} summarizes the experiments. In the largest, all 40 system qubits are initialized, coupled through hopping and on-site interaction terms, and measured to estimate the energy; one or two bath qubits are added. The principal findings are as follows.
+
+\begin{itemize}
+\item In noiseless simulation the method performs as intended: a smooth filter drives a symmetry-compatible four-site state with zero initial ground-state overlap to a ground-state population of 0.999 (Fig.~\ref{fig:filters}).
+\item The protocol that is preferable in the ideal channel is not necessarily preferable on hardware. Two baths improve the measured energy on the chain, where they share a filter evolution, and degrade the dimer result, where they require generic four-qubit synthesis.
+\item Across all chain circuits, the deviation from simulation is primarily determined by the routed CZ count (Fig.~\ref{fig:budget}). Above approximately $1.5\times10^3$ CZ gates, the measured energy is indistinguishable from that of uniformly random bit strings.
+\item The statistical uncertainty decreases as $1/\sqrt{N}$ with the number of shots, but a systematic deviation of several hopping units persists. The accuracy is therefore limited by device noise rather than by sampling.
+\end{itemize}
+
+\section{Background}
+
+\subsection{The Fermi--Hubbard chain}
+
+For an open chain of $L$ sites with hopping amplitude $t=1$, on-site repulsion $U=4t$ and $\hbar=1$, the Hamiltonian is
+\begin{equation}
+H=-t\sum_{i=0}^{L-2}\sum_{\sigma}\bigl(c_{i\sigma}^{\dagger}c_{i+1,\sigma}+\mathrm{h.c.}\bigr)
+ +U\sum_{i=0}^{L-1} n_{i\uparrow}n_{i\downarrow}.
+\label{eq:hubbard}
+\end{equation}
+The one-dimensional model is integrable \cite{liebwu1968}, and at half filling on a bipartite lattice its ground state is a spin singlet \cite{lieb1989}; it is therefore a nontrivial yet verifiable benchmark. We restrict attention to the sector with $L/2$ electrons of each spin, of dimension $\binom{L}{L/2}^2$. The initial state is the N\'eel product state, with alternating up and down spins and one electron per site, whose energy is exactly zero. The ground-state energies for $L=4$, 6, 8 and 10 are $-1.953$, $-3.093$, $-4.236$ and $-5.381\,t$, respectively.
+
+\subsection{Single-ancilla dissipative preparation}
+
+Let $H\ket{E_j}=E_j\ket{E_j}$ and let $A$ be a Hermitian coupling operator, here a hopping term on the first bond. Ding, Chen and Lin define the jump operator
+\begin{equation}
+K=\int f(s)\,e^{iHs}Ae^{-iHs}\,ds,\qquad K_{ij}=\hat f(E_i-E_j)\,A_{ij},
+\label{eq:jump}
+\end{equation}
+where $\hat f$ is the Fourier transform of the filter function $f$ \cite[Eqs.~(2)--(5)]{ding2024}. If $\hat f(\omega)=0$ for all $\omega\ge 0$, then $K$ connects each eigenstate only to eigenstates of lower energy and $K\ket{E_0}=0$. The ground state is then a dark state and a stationary point of the Lindblad equation \cite{lindblad1976}
+\begin{equation}
+\dot{\rho}=-i[H,\rho]+\sum_s\Bigl(K_s\rho K_s^\dagger-\tfrac12\{K_s^\dagger K_s,\rho\}\Bigr).
+\label{eq:lindblad}
+\end{equation}
+The time-domain expression in~\eqref{eq:jump} requires only Hamiltonian simulation and no knowledge of the eigenvectors, which is what makes the construction implementable.
+
+One step of~\eqref{eq:lindblad} is realized by evolving a bath qubit, initialized in $\ket{0}$, together with the system for time $\sqrt h$ under $G=\ket{1}\bra{0}\otimes K+\mathrm{h.c.}$, and then resetting the bath. Tracing out the bath yields a channel with Kraus operators $\bra{b}e^{-i\sqrt h G}\ket{0}$, $b\in\{0,1\}$, which agrees with the Lindbladian evolution to first order in $h$ \cite{ding2024,dingOpen,pocrnic}. A \emph{round} consists of one such collision followed by coherent evolution under $H$ for time $h$.
+
+\subsection{Related work}
+
+Ground-state algorithms for quantum hardware fall broadly into three classes. Quantum phase estimation is exact in principle but requires deep coherent circuits and an initial state with substantial ground-state overlap. Variational methods use shallow circuits but depend on a classical optimizer and on the choice of ansatz. Dissipative methods \cite{verstraete2009} require neither a large initial overlap nor an optimizer, and they can partially counteract errors, since energy introduced by noise is removed again in subsequent rounds. Ding, Li and Lin showed how general open-system dynamics can be simulated using Hamiltonian simulation and a small number of ancillas \cite{dingOpen}. Pocrnic, Segal and Wiebe analyzed the repeated-interaction model on which our collision steps are based \cite{pocrnic}. Li, Zhan and Lin extended the single-ancilla approach to \emph{ab initio} electronic structure \cite{li}, and Zhan \emph{et al.} showed numerically that many local jump operators can accelerate convergence substantially \cite{zhan}. These studies are theoretical or numerical. To our knowledge, the effect of compilation and device noise on filtered jump operators has not previously been characterized experimentally at the scale of 40 system qubits.
+
+\section{Algorithm and Implementation}
+
+\subsection{Hybrid workflow}
+
+The classical and quantum resources perform distinct tasks, as summarized below.
+
+\begin{algorithmic}[1]
+\STATE \textbf{Classical:} select $(L,U)$ and the filter; compute filter weights and Trotter angles; diagonalize small sectors to obtain reference energies.
+\STATE \textbf{Classical:} construct each logical circuit (state preparation, $R$ dissipative rounds, measurement basis change) in Qiskit.
+\STATE \textbf{Classical:} assign a fixed initial layout on the heavy-hex lattice, then route and transpile (optimization level 2, seed 6964).
+\STATE \textbf{Classical:} simulate the identical logical circuit exactly by sector propagation ($\le 20$ qubits) or as a matrix product state ($\le 42$ qubits).
+\STATE \textbf{Quantum:} execute each circuit for 4,096 shots in each of the Z, X and Y bases, with mid-circuit bath resets.
+\STATE \textbf{Classical:} estimate the energy, particle-number retention and bath statistics from the raw shots, with shot standard errors.
+\end{algorithmic}
+
+\noindent No parameters are fed back from step 6 to step 5; unlike a variational method, the procedure contains no optimization loop. The classical resources construct, compile and verify the circuits, and the quantum processor provides the 40-qubit dynamics that exceed the reach of exact sector simulation.
+
+\subsection{Qubit encoding and layout}
+
+We use the Jordan--Wigner transformation \cite{jordan}, ordering the $L$ spin-up orbitals before the $L$ spin-down orbitals. A hopping term on a bond maps to $-(X_iX_j+Y_iY_j)/2$ and is implemented with an excitation-preserving XX+YY gate. The interaction $U n_\uparrow n_\downarrow$ maps to a controlled-phase gate between the two orbitals of a site. A symmetric second-order Trotter step applies on-site, even-bond, odd-bond, even-bond and on-site layers. Its error grows with the step size and with the norms of the relevant commutators \cite{childs}. As shown in Sec.~\ref{sec:results}, a coarse step increases the energy even in the absence of noise.
+
+Fig.~\ref{fig:layout} shows the placement of the 42-qubit circuit. Each spin species occupies a serpentine path of 20 physical qubits, and the two paths run in parallel so that every on-site interaction acts on adjacent qubits. Only the bonds at the turns of the serpentine require routing. Both bath qubits couple to the first bond. All matched variants share this placement, so differences between them cannot be attributed to the initial layout.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\linewidth]{figures/layout.pdf}
+\caption{Initial layout of the 42-qubit two-bath experiment on \emph{ibm\_rensselaer}. Numbers denote Hubbard sites. Each spin path contains all 19 hopping bonds, and each vertical gray link denotes an on-site interaction. The dotted bonds at the turns are the only interactions that require SWAP routing. All 40 system qubits participate in the dynamics and are measured.}\label{fig:layout}
+\end{figure*}
+
+\subsection{Filter implementations}
+
+The filter determines which transitions the bath can absorb. Fig.~\ref{fig:filters}(a) compares the three filters considered.
+
+\emph{Smooth filter.} The error-function filter of \cite[Eq.~(21)]{ding2024} suppresses nearly all energy-raising transitions: for four sites, only $1.9\times10^{-6}$ of the squared jump-operator weight lies on such transitions. Its time-domain kernel is long, and we therefore use it only in classical reference calculations.
+
+\emph{Two-tap filter.} The least expensive hardware filter is $K=(A+iV^\dagger AV)/2$, where $V$ is a single Trotter step of duration $s=\pi/(2U)$. Its response, $(1-\sin\omega s)/2$, passes the dominant energy-lowering gap $\omega=-U$ and suppresses $\omega=+U$, but 16.8\% of the squared weight remains on energy-raising transitions. The dilation is implemented as an X half-pulse, a Y pulse conjugated by $V$, and a second X half-pulse. Gates of $V$ outside the backward light cone of the first bond cancel and are omitted.
+
+\emph{Nine-node filter.} To approximate the filter of \cite{ding2024} more closely, we sampled its kernel at $s_j=j\delta$, $j=-4,\dots,4$, with $\delta=0.1056$ and trapezoidal weights $w_j=\delta f(s_j)$ \cite[Eqs.~(10), (21), (22)]{ding2024}. Each node couples the bath with strength $\sqrt h\,|w_j|$ along an axis rotated by $\arg w_j$, and powers of a full-chain Trotter step $S(\delta)$ shift the time between nodes. This reduces the energy-raising weight to 5.2\%, at the cost of nine full-chain evolutions per round. The coherent step is also refined to $h=0.125$, with a corresponding bath-free \emph{fine control}.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\linewidth]{figures/filters.pdf}
+\caption{Noiseless behavior of the algorithm. (a) Squared filter response as a function of the energy change $\omega$ of a transition. An ideal filter equals 1 for $\omega<0$ and 0 for $\omega>0$. (b) Exact dissipative dynamics for four sites with the spin-summed first-bond coupling of \cite{ding2024}. Solid lines: initial state formed from bond singlets with the ground-state component projected out. Dashed lines: N\'eel initial state, whose singlet weight bounds the attainable ground-state population at 1/3. Filters with smaller energy-raising weight reach higher ground-state population.}\label{fig:filters}
+\end{figure*}
+
+\subsection{Bath width}
+
+With spin-resolved couplings $A_\uparrow$ and $A_\downarrow$ there are two jump operators, $K_\uparrow$ and $K_\downarrow$, which can be applied in two ways. In the \emph{reuse} protocol, a single bath performs the spin-up collision, is reset, and then performs the spin-down collision. In the \emph{joint} protocol, each spin species has its own bath and the operator $G_\uparrow+G_\downarrow$ is exponentiated in a single step. Because single excitations of the two baths are orthogonal, both protocols approximate the same Lindbladian~\eqref{eq:lindblad}; they differ in finite-step error and in their compiled circuits. On the chain, the joint protocol allows both jumps to share one conjugation by $V$. A third variant, the \emph{collective} protocol, couples both spin species to a single bath through $A=A_\uparrow+A_\downarrow$.
+
+\subsection{Dynamic decomposition of bath rotations}
+
+Each bath pulse contains three-body Pauli rotations such as $e^{-i\theta X_1X_0Y_a}$. The standard ladder decomposition rotates each factor to the Z basis, computes the parity with two CNOT gates, applies $R_z(2\theta)$ and uncomputes the parity. As an alternative, we adapted the compact construction of Moflic and Paler \cite{moflic}, following Cotrupi's dynamic-circuit implementation \cite{cotrupi}. Two link qubits are prepared in XX-correlated states with neighboring qubits. Mid-circuit ZZ measurements determine the sign of the bath rotation, and a final readout of the links determines Pauli corrections, which are applied by classical feedforward. A weight-$w$ rotation requires $w-1$ link qubits, $4(w-1)$ CNOT gates and $2(w-1)$ mid-circuit measurements in four entangling layers, independent of $w$. We verified the implemented channel by enumerating all 80 measurement branches across five test cases; the maximum Choi-state infidelity was $5.6\times10^{-16}$, and every branch returned the link qubits to $\ket{0}$.
+
+\subsection{Observables and estimators}
+
+All system qubits are measured in three product bases. A Z-basis shot yields the interaction energy $U\sum_i b_{i\uparrow}b_{i\downarrow}$, and an X- or Y-basis shot yields the corresponding hopping contribution $-\tfrac12\sum_{\langle ij\rangle}s_is_j$, with $s_i=(-1)^{b_i}$. The energy estimate is the sum of the three basis means, with variance $(s_X^2+s_Y^2+s_Z^2)/n$ computed from per-shot sums so that correlations between bonds are retained. No post-selection is applied: every reported energy averages over all bath outcomes and all particle-number sectors. Separately, we record the fraction of Z-basis shots with exactly $L/2$ electrons of each spin, a quantity conserved by the ideal dynamics. For the dimer, a final basis change maps the four eigenstates to the four computational basis states, so that each shot directly identifies an energy level.
+
+\section{Experimental Setup}
+
+All jobs were executed on \emph{ibm\_rensselaer} through the course instance \emph{CSCI-4620-dedicated} on December 10, 2026, and every job carries the tag \texttt{qcog-f26-lindblad-cotrum-azizm2}. Each circuit was sampled 4,096 times with the Qiskit Runtime Sampler \cite{sampler}, using optimization level 2, transpiler seed 6964 and fixed initial layouts, with Pauli twirling and dynamical decoupling disabled. The software versions were Qiskit 2.6.2, Qiskit Aer 0.18.2 and Qiskit IBM Runtime 0.51.0. The repository archives the native QPY circuits, final layouts, raw shot records and a calibration snapshot, so that all figures can be regenerated without access to an IBM account. Table~\ref{tab:jobs} lists the job identifiers and timings.
+
+\begin{table*}[t]
+\caption{Hardware jobs on \emph{ibm\_rensselaer}, December 10, 2026 (UTC). Times in seconds. Queue wait is measured from job creation to the start of execution and includes dispatch.}\label{tab:jobs}
+\centering\begin{tabular}{llrrrrr}\hline
+Suite & IBM job ID & Circuits & Queue wait & Running wall time & QPU circuit execution & QPU charge \\\hline
+\rowinput tables/jobs.tex
+\hline\end{tabular}\end{table*}
+
+\section{Results}\label{sec:results}
+
+\subsection{Noiseless reference dynamics}
+
+We reproduced the four-site Hubbard benchmark in Fig.~6 of \cite{ding2024}. The authors' notebook projects the $U=0$ ground state orthogonal to the $U=4$ ground state. It uses the unshifted Hubbard Hamiltonian of this report ($E_0=-1.953145$, $\|H\|=9.953145$) to set the filter bandwidth and energy axis \cite{dingcode}. We integrated the master equation and simulated the 293-node, symmetric single-ancilla circuit with 100 trajectories per step size. At Lindblad time $T=100$, the master equation gave ground-state population 0.99845. The small-step circuit ($\tau=0.025$, $r=1$) gave 0.99743 and the discrete circuit ($\tau=0.5$, $r=2$) gave 0.99670. Across 43 checkpoints on the published Lindblad-time and Hamiltonian-time curves, the largest absolute differences were 0.0040 hopping units in energy and 0.00031 in ground-state population. We read the reference values from the authors' vector figures \cite{dingcode}.
+
+Fig.~\ref{fig:filters}(b) examines the capstone's filter choices. From a bond-singlet state with its ground-state component projected out, so that the initial overlap is exactly zero, the smooth filter reaches a ground-state population of 0.999 after 200 rounds. The nine-node filter reaches 0.784 and the two-tap filter 0.309, an ordering consistent with their energy-raising weights. From the N\'eel state, all filters saturate at or below 1/3. The spin-summed coupling conserves total spin, and only one third of the N\'eel state lies in the singlet sector. The choice of initial state therefore determines which part of the input can reach the ground state.
+
+\subsection{Encoded dimer: bath width}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/dimer.pdf}
+\caption{Encoded Hubbard dimer on hardware. (a) Ground-state frequency after each round. The ideal one- and two-bath channels (dashed) nearly coincide, whereas the measured values (markers, 95\% confidence intervals) differ substantially. A noise model based on the job's CZ and readout calibration data (dotted) reproduces the difference. (b) Distribution of shots over the four energy levels; the numbers give the ground-state percentage.}\label{fig:dimer}
+\end{figure}
+
+With one electron of each spin on two sites, the problem reduces to four levels, which are encoded exactly on two qubits. In the ideal channel with $h=2$, the joint protocol reaches 95\% ground-state population at round four (0.9506), and the reuse protocol at round five (0.9486 at round four). The two protocols thus differ by 0.2 percentage points. Both approximate the continuous dynamics well: at a fixed total time $T=4$, reducing $h$ from 2 to $1/8$ decreases the trace distance to the Lindbladian solution from 0.043 to 0.0021 (reuse) and from 0.033 to 0.0018 (joint), linearly in $h$.
+
+The hardware results differ markedly (Fig.~\ref{fig:dimer}a). After four rounds, the reuse protocol yields a ground-state frequency of $58.8\pm0.8\%$ and the joint protocol $37.1\pm0.8\%$, which is below its initial value of 40.8\%. The difference originates in the compiled circuits. The joint collision is a generic four-qubit unitary, and after synthesis four rounds require 585 CZ gates, compared with 176 for reuse. A density-matrix model that assigns the job's calibrated CZ error to every CZ gate and its measured assignment error to every readout predicts 0.609 and 0.356, within 2.1 percentage points of the measurements. The model is simple, with independent depolarizing noise and ideal single-qubit gates, but it reproduces the ordering without fitted parameters.
+
+Fig.~\ref{fig:dimer}(b) shows that ground-state frequency and energy can lead to different conclusions. Between rounds zero and two, the reuse protocol added 941 shots to the ground level, yet the mean energy increased from $0.245t$ to $0.580t$. The additional ground-level shots were drawn from the zero-energy level, while the $4t$ level gained 528 shots. A protocol can therefore appear to cool the system by one metric and to heat it by the other.
+
+\subsection{Connected chains: hardware and simulation}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\linewidth]{figures/energy.pdf}
+\caption{Connected Hubbard chains from 8 to 40 system qubits. (a) Measured energy per site (markers, 95\% confidence intervals) and noiseless simulation of the submitted circuits (dashed). The N\'eel state has energy 0, and a uniformly random bit string has expected energy $U/4=1t$ per site. (b) Fraction of Z-basis shots with exactly $L/2$ electrons of each spin. The ideal value is 100\%. The dashed curve gives the corresponding fraction for uniformly random bit strings.}\label{fig:energy}
+\end{figure*}
+
+Fig.~\ref{fig:energy} compares the four chain series across system sizes. Two properties of the \emph{simulated} curves are relevant. First, the coarse Trotter step ($h=0.5$) alone raises the energy of the N\'eel state to approximately $0.6$--$0.7t$ per site; this increase is entirely discretization error. The two-tap bath removes only a small part of it, $0.064t$ in total for 20 sites. Second, the fine step ($h=0.125$) keeps the ideal energy close to zero, and with the nine-node filter the ideal four-site energy falls slightly below the initial value, to $-0.0099t$. The single-round circuits therefore test whether one dissipative step can be executed faithfully; they do not test convergence.
+
+On hardware, every circuit containing a bath measured a \emph{higher} energy than its bath-free control, at every system size. For the two-tap series, the deviation from simulation ranges from $0.07t$ to $0.23t$ per site and is largest at 40 qubits. The nine-node series deviates most strongly. Its ideal 40-qubit energy is $0.016t$, whereas the measured value is $21.21\pm0.14t$, or $1.06t$ per site, consistent with the $1t$ per site expected for uniformly random bit strings. The particle-number data in Fig.~\ref{fig:energy}(b) support this interpretation: only 3.42\% of the Z-basis shots retained the correct particle numbers, compared with 3.1\% for random bit strings. For the two-tap collective circuit, the retained fraction decreased from 38.2\% at 8 qubits to 6.2\% at 40 qubits.
+
+The errors are not localized near the bath. In the 40-qubit nine-node circuit, the measured double occupancy was $0.237\pm0.007$ on site 1, adjacent to the bath, and $0.259\pm0.007$ on site 20, at the opposite end of the chain, compared with ideal values of 0.017 and 0.015. The errors therefore accumulated throughout the chain during the nine full-chain Trotter evolutions.
+
+\subsection{Bath excitation as a diagnostic}
+
+The bath readout might be expected to serve as a progress indicator, since a bath excitation signals that energy was removed from the system. The data show that it is an unreliable indicator. For the two-tap collective circuit, the ideal excitation probability is 26.3\%, and the measured values were between 29.9\% and 32.0\% at all sizes from 8 to 40 qubits. The reuse and joint circuits showed similarly small deviations, 13.4--14.2\% against 8.2\% and 24.9--25.7\% against 20.3\%, respectively. For the same circuits, however, the system energy exceeded the simulated value by up to $5.9t$, and most shots had left the correct particle-number sector. The bath qubit is coupled only to the first bond and is therefore sensitive mainly to local errors, whereas errors in the system accumulate over all 40 qubits. Only for the nine-node circuits, whose ideal excitation probability is 0.17\%, did the bath statistics clearly indicate failure, with measured values of 23.7\% to 33.7\% increasing with system size. A reliable diagnostic must therefore be based on system observables, such as the energy or the conserved particle numbers.
+
+\subsection{Connected chains: bath width}
+
+\begin{table}[t]
+\caption{Matched one-bath (reuse) and two-bath (joint) circuits on the chain. Energies and shot standard errors in units of $t$. The ideal difference is below $0.01t$ at every size.}\label{tab:width}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}crrrr@{}}\hline
+Qubits & One bath & Two baths & Two $-$ one & CZs, 1 / 2 \\\hline
+\rowinput tables/width.tex
+\hline\end{tabular}\end{table}
+
+Table~\ref{tab:width} reports the bath-width comparison on the chain. At 40 qubits, the ideal energies of the reuse and joint protocols differ by $-0.0092t$, whereas the measured difference is $-1.780\pm0.172t$, approximately 190 times larger. The joint protocol yields the lower energy at all three sizes. On the chain, the joint protocol is the \emph{less} expensive circuit: both jumps share one conjugation by $V$, and no intermediate reset is required. This removes 25 CZ gates and reduces the native depth from 261 to 150. The outcome is the reverse of the dimer result, but the underlying principle is the same: the protocol with the less expensive compiled circuit yields the better measured result. The preferable bath width therefore cannot be determined from the Lindbladian alone.
+
+\begin{table*}[t]
+\caption{The six 40-system-qubit circuits. Measured energies use 4,096 shots in each of three bases. CZ count and depth refer to the routed Z-basis circuit. The last column gives the fraction of Z-basis shots with the prepared particle numbers (ideal: 100\%).}\label{tab:forty}
+\centering\begin{tabular}{lrrrrrr}\hline
+Circuit & Bath qubits & Ideal $E/t$ & Measured $E/t$ & Native CZ gates & Native depth & In sector (\%) \\\hline
+\rowinput tables/forty.tex
+\hline\end{tabular}\end{table*}
+
+\subsection{Dependence of the error on circuit cost}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/budget.pdf}
+\caption{Normalized deviation $\Gamma$, defined in~\eqref{eq:gamma}, as a function of the routed CZ count for all 24 chain circuits. $\Gamma=0$ corresponds to agreement with noiseless simulation and $\Gamma=1$ to the energy of uniformly random bit strings. Outlined markers denote 40-qubit circuits. The gray band is a least-squares fit in $\log(\mathrm{CZ})$, shown as a guide.}\label{fig:budget}
+\end{figure}
+
+Table~\ref{tab:forty} lists the six 40-qubit circuits. Their ideal energies form two groups, near $13.5t$ for the coarse Trotter step and near $0$ for the fine step, whereas their measured energies range from $10.4t$ to $21.2t$. To compare circuits with different ideal energies, we define the per-site normalized deviation
+\begin{equation}
+\Gamma=\frac{e_{\mathrm{QPU}}-e_{\mathrm{ideal}}}{U/4-e_{\mathrm{ideal}}},
+\label{eq:gamma}
+\end{equation}
+where $e$ denotes energy per site. $\Gamma=0$ indicates agreement with simulation, and $\Gamma=1$ indicates the energy of uniformly random bit strings, for which each site is doubly occupied with probability $1/4$ and all bond correlators in the X and Y bases vanish.
+
+Fig.~\ref{fig:budget} shows $\Gamma$ as a function of the native CZ count for every chain circuit. The data follow a single increasing trend irrespective of system size, filter, bath width or decomposition. The correlation coefficient between $\Gamma$ and $\log(\mathrm{CZ})$ is $r=0.87$, and a tenfold increase in CZ count corresponds to an increase in $\Gamma$ of approximately 0.53. Circuits with fewer than 100 CZ gates have $\Gamma$ between 0.02 and 0.36, and the two-tap circuits, with 100--260 CZ gates, lie between 0.2 and 0.9. All three nine-node circuits, with 699 to 3,103 CZ gates, have $\Gamma\ge0.89$, and the two largest have $\Gamma\approx1.06$. In this regime the accuracy of the filter is immaterial, since the intended state does not survive the circuit. In the same job, the nine-node filter increased the measured 40-qubit energy by $10.77\pm0.19t$ relative to its control, whereas simulation predicted a decrease of $0.014t$.
+
+The residual scatter is also informative. At comparable CZ counts, the reuse circuits lie above the joint circuits, consistent with their 111 additional layers of depth. Idle qubits also decohere, so circuit depth contributes independently of the CZ count.
+
+\subsection{Dynamic decomposition}
+
+\begin{table}[t]
+\caption{Ladder and compact (dynamic) decompositions of the twelve three-body rotations in one four-site two-tap round, executed in the same job.}\label{tab:dynamic}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}\hline
+& Ladder & Compact \\ \hline
+System / bath / link qubits & 8 / 1 / 0 & 8 / 1 / 2 \\
+Native CZ gates / depth & 111 / 235 & 209 / 451 \\
+Mid-circuit readouts / conditions & 0 / 0 & 48 / 60 \\
+Measured energy ($t$) & $2.930\pm0.053$ & $3.562\pm0.060$ \\
+In-sector Z shots & 39.7\% & 15.0\% \\ \hline
+\end{tabular}\end{table}
+
+Both decompositions implement the same channel, with an ideal energy of $2.056t$. As Table~\ref{tab:dynamic} shows, the compact decomposition nearly doubled both the CZ count and the depth, introduced 48 mid-circuit measurements, and increased the measured energy by $0.631\pm0.079t$. A ladder circuit executed in a separate job gave $2.946\pm0.053t$, consistent with the dedicated comparison. The advantage of the compact construction increases with Pauli weight \cite{moflic}. At weight three, however, the ladder requires only four CNOT gates in four layers, so the compact construction adds routing to the link qubits, measurement latency and feedforward without reducing the number of entangling layers. The construction is expected to be advantageous for long Jordan--Wigner strings rather than for the nearest-neighbor terms of the present encoding.
+
+\section{Shot Scaling}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\linewidth]{figures/shots.pdf}
+\caption{Shot scaling for the two-tap collective circuit, computed from nested prefixes of the recorded shots. (a) Difference between measured and simulated total energy, with 95\% confidence intervals. Additional shots narrow the interval but do not reduce the deviation. (b) Shot standard error (filled markers), standard deviation of disjoint block means (open markers), and the $1/\sqrt N$ expectation (dotted).}\label{fig:shots}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Shot scaling for the 40-qubit collective circuit (units of $t$). The simulated energy is $13.452t$.}\label{tab:shots}
+\centering\footnotesize
+\begin{tabular}{rrrrr}\hline
+Shots / basis & Energy & Shot SE & Block SD & Blocks \\\hline
+\rowinput tables/shots.tex
+\hline\end{tabular}\end{table}
+
+Fig.~\ref{fig:shots} and Table~\ref{tab:shots} use prefixes of 64, 256, 1,024 and 4,096 shots per basis. For 40 qubits, the standard error decreases from 0.952 to $0.123t$, a factor of 7.75, close to the factor of 8 expected for a 64-fold increase in shots. The standard deviation of disjoint block means agrees with the standard error, which indicates that the shots are statistically independent and that the reported uncertainties are consistent. The estimate, however, converges to a biased value: the final 40-qubit energy lies $4.69t$ above the simulated value, approximately 38 standard errors. Independent readout errors of 2\% account for only $0.51t$ of this deviation. Beyond approximately 256 shots per basis, additional shots improve the precision of a biased estimate but not its accuracy. The reported intervals do not include calibration drift between jobs and therefore underestimate the uncertainty of comparisons across jobs.
+
+\section{Resource Scaling}\label{sec:resources}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\linewidth]{figures/scaling.pdf}
+\caption{Quantum and classical resources for one round as a function of system size. (a) Two-qubit gate count and (b) depth of the Z-basis circuit before (dashed, logical) and after (solid, native) routing and transpilation. (c) Memory required by a state-vector simulator (the marker indicates 509\,GiB for the 40-qubit sector) compared with the measured peak memory of the MPS simulation. (d) CPU time to simulate one collective round with exact sector propagation and with the Aer MPS method.}\label{fig:scaling}
+\end{figure*}
+
+\emph{Circuit resources.} Fig.~\ref{fig:scaling}(a,b) shows that the two filters scale differently. For the two-tap circuit, the logical two-qubit gate count increases from 82 to 162 and the native CZ count from 111 to 251 between 8 and 40 qubits. The native depth remains near 235, because the filter acts on a single bond and the Trotter layers act in parallel. Transpilation increases the depth by a factor of 2.3, as each XX+YY and controlled-phase gate is decomposed into CZ gates and single-qubit rotations. For the nine-node circuit, each node adds a full-chain Trotter evolution: the logical gate count increases from 468 to 1,908, the native CZ count from 699 to 3,103, and the native depth reaches 1,203, a factor of 3.4 above the logical depth. In both families the routed CZ gates act on at most 42 physical qubits, and the serpentine layout keeps all bonds except those at the turns between adjacent qubits. The growth in circuit cost is therefore attributable mainly to the algorithm rather than to routing.
+
+\emph{Classical memory and time.} Exact sector simulation is inexpensive at 20 qubits, where the sector contains 63,504 states. At 40 qubits the sector contains $3.4\times10^{10}$ states, requiring 509\,GiB for a single complex vector, and a full state vector would require 16\,TiB (Fig.~\ref{fig:scaling}c). We therefore simulated all circuits with the matrix-product-state (MPS) method of Qiskit Aer \cite{vidal}, grouping the two orbitals of each site and purifying the bath reset with an additional environment qubit. Up to 20 qubits, the MPS and exact-sector energies agree to within $9\times10^{-9}t$. For the 40-qubit nine-node circuit, with the bond dimension limited to 96, reducing the limit to 64 and relaxing the truncation threshold changed the energy by $2.4\times10^{-9}t$. Peak memory remained between 207 and 239\,MiB at all sizes, and the total CPU time per size ranged from 0.48 to 19.8\,s on a single core of an Intel Core i5-1335U under WSL. No GPU was used. The MPS method is efficient here only because one round corresponds to a short evolution time with low entanglement; long dissipative trajectories would be considerably more expensive.
+
+\emph{QPU time.} Construction and transpilation of all 81 circuits required 3.04\,s of CPU time. Across the five jobs, IBM reports 93.3\,s of circuit execution and 104\,s of charged QPU time, with queue waits from 8.5 to 227\,s (Table~\ref{tab:jobs}). Per-circuit execution times were not reported. Because the jobs overlapped in time, their running wall times cannot be summed. Even on a dedicated system, queueing and service overhead exceeded the circuit execution time.
+
+\section{Limitations}
+
+The chain experiments execute a single dissipative round and therefore characterize the cost and fidelity of one step, not convergence. The coarse Trotter step introduces a large deterministic energy error that is independent of hardware noise. No exact 40-qubit ground-state energy is available; however, two exact 10-site ground states placed end to end provide an upper bound of $-10.76t$, so the measured 40-qubit collective energy lies at least $28.9t$ above the ground-state energy. The N\'eel initial state limits the attainable singlet weight, as shown in Fig.~\ref{fig:filters}(b). All matched comparisons used a single layout and a single calibration window, so layout-specific effects and calibration drift cannot be separated without randomized repetitions. The dimer readout relies on classically computed eigenvectors, which is appropriate for a diagnostic but does not scale. Finally, no error mitigation was applied, and all reported energies are unmitigated.
+
+\section{Discussion}
+
+Several design choices that were justified by the ideal channel proved detrimental on hardware. Each case yields a specific conclusion.
+
+\emph{Selection by ideal fidelity.} Selecting the dimer protocol from the noiseless simulation would have favored two baths on the basis of a 0.2 percentage-point advantage; on the device, this choice reduced the ground-state frequency by 21.7 percentage points. The compiled CZ counts, which are available before any hardware execution, would have identified the better protocol.
+
+\emph{Filter accuracy.} The nine-node filter reduced the energy-raising weight from 16.8\% to 5.2\% and improved the ideal chain energy, but increased the CZ count by up to a factor of 12, and the measured output was indistinguishable from random bit strings. A more accurate filter improves the result only if the error it removes exceeds the error introduced by its additional gates.
+
+\emph{Constant-depth decomposition at low weight.} The dynamic decomposition is verified to machine precision and offers an asymptotic advantage in depth. At weight three, however, it doubled the CZ count and added 48 mid-circuit measurements, and the measured energy increased accordingly.
+
+\emph{A compilation-based design criterion.} The trend in Fig.~\ref{fig:budget} can be expressed as a resource budget. The least-squares fit gives $\Gamma\approx0.25$ at approximately 56 CZ gates, $\Gamma\approx0.5$ at approximately 170, and saturation near 1,500. On this device, any additional structure in a dissipative step must therefore remain within a budget of order $10^2$ CZ gates and, within that budget, must lower the ideal energy by more than the hardware raises it. Since transpiling a candidate circuit requires only seconds of CPU time (Sec.~\ref{sec:resources}), this criterion can be evaluated before any hardware execution. The fit is empirical and specific to this device, layout and calibration window, and should be regarded as a guideline rather than a general law.
+
+\section{Conclusions and Future Work}
+
+We investigated which design choices in single-ancilla dissipative ground-state preparation remain beneficial after compilation for a 120-qubit superconducting processor. In noiseless simulation the method performs as intended: an accurate filter drives a state with zero initial ground-state overlap to a ground-state population of 0.999. On hardware, the native CZ count of a single compiled step was the dominant factor. It accounts for the advantage of one bath over two on the dimer, the reverse ordering on the chain, the degradation caused by the feedforward decomposition at weight three, and the random-like output of the most accurate filter at 40 qubits. Shot scaling followed the expected statistical behavior and revealed a systematic deviation that additional sampling cannot reduce.
+
+These results suggest the following next steps.
+(1) \emph{Initialization in the singlet sector.} A product of bond singlets in place of the N\'eel state would remove the 1/3 bound at no additional depth.
+(2) \emph{Filter length versus circuit depth.} The number of filter nodes (2, 3, 5) should be varied at fixed Trotter step and collision strength, with circuits interleaved on one layout across several calibration windows, to determine the CZ budget at which a more accurate filter ceases to improve the result.
+(3) \emph{Error mitigation.} Pauli twirling and dynamical decoupling, disabled here to keep comparisons controlled, together with zero-noise extrapolation, are the natural next controls.
+(4) \emph{Higher-weight rotations.} Long Jordan--Wigner strings or multi-orbital couplings \cite{li} would introduce rotations of weight ten or more, where the constant depth of the dynamic decomposition becomes relevant.
+(5) \emph{Distributed dissipation.} Numerical studies indicate that many local jump operators accelerate convergence substantially \cite{zhan}; on a 120-qubit device, several bath qubits distributed along the chain are a natural extension.
+
+\section*{Team Contributions}
+\textbf{Muhammad Talha Aziz} proposed the single-ancilla Fermi--Hubbard study and developed the algorithm, the filter constructions and the mathematical analysis. \textbf{Mary Cotrupi} proposed the dynamic Pauli decomposition, designed its integration with the bath circuit, and planned and executed the hardware experiments. Both authors developed the shared code base and contributed to the analysis and to this report.
+
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+\end{document}

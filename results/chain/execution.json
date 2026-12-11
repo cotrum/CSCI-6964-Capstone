@@ -1,0 +1,38 @@
+{
+  "job_id": "dcd3pmihqbjc73adca10",
+  "backend": "ibm_rensselaer",
+  "status": "DONE",
+  "tags": [
+    "qcog-f26-lindblad-cotrum-azizm2",
+    "qcog-f26-lindblad-cotrum-azizm2-chain"
+  ],
+  "timestamps": {
+    "created": "2026-12-10T05:47:06.770206Z",
+    "finished": "2026-12-10T05:50:17.561498Z",
+    "running": "2026-12-10T05:47:41.367995Z"
+  },
+  "usage": {
+    "qpu_charge_time_seconds": 35,
+    "value": 0.578318,
+    "unit": "resource_units",
+    "status": "complete",
+    "details": [
+      {
+        "value": 0.578318,
+        "unit": "resource_units",
+        "metric": {
+          "id": "caffe3ca-729c-5750-8777-df63bbf8bfd9",
+          "value": 35
+        }
+      }
+    ]
+  },
+  "num_circuits": 30,
+  "circuits_execution_time_ns": 32938384640,
+  "chunk_spans": [
+    {
+      "start": "2026-12-10T05:49:40.322732+00:00",
+      "stop": "2026-12-10T05:50:14.001869+00:00"
+    }
+  ]
+}

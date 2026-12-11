@@ -1,0 +1,96 @@
+{
+  "system_orbitals": 8,
+  "sector_particles": [
+    2,
+    2
+  ],
+  "ground_energy": -1.953145308684548,
+  "filter_nodes": 293,
+  "step": 0.5,
+  "segments": 2,
+  "rounds": 200,
+  "paper_revision": "9bb53fddfc7cfb1284ad1c201698fa6870e5707d",
+  "compact_revision": "333bb271a021bda14957ebc5bc6ff977de1b620d",
+  "max_pauli_branch_error": {
+    "ladder": 8.881784197001252e-16,
+    "compact": 3.1086244689504383e-15
+  },
+  "max_one_bath_paper_block_error": {
+    "ladder": 3.9313266940080953e-13,
+    "compact": 1.9540166074617817e-12
+  },
+  "max_kraus_completeness_error": {
+    "ladder_1_fixed_total": 3.058919050446018e-12,
+    "ladder_1_fixed_per_bath": 3.058919050446018e-12,
+    "ladder_2_fixed_total": 3.657433445497645e-12,
+    "ladder_2_fixed_per_bath": 3.6068506633618884e-12,
+    "ladder_3_fixed_total": 4.490896705253367e-12,
+    "ladder_3_fixed_per_bath": 4.389283481445408e-12,
+    "compact_1_fixed_total": 6.176624807524264e-12,
+    "compact_1_fixed_per_bath": 6.176624807524264e-12,
+    "compact_2_fixed_total": 9.911383750509922e-12,
+    "compact_2_fixed_per_bath": 9.869916774095145e-12,
+    "compact_3_fixed_total": 1.3678190765092783e-11,
+    "compact_3_fixed_per_bath": 1.3800279182834548e-11
+  },
+  "max_decomposition_difference": {
+    "energy": 3.562766526243877e-09,
+    "ground_population": 1.83091541927638e-09
+  },
+  "aer_checks": [
+    {
+      "baths": 1,
+      "synthesis": "ladder",
+      "nodes": 3,
+      "rounds": 2,
+      "shots": 4,
+      "logical_qubits": 9,
+      "max_statevector_residual": 3.928767259670665e-13
+    },
+    {
+      "baths": 2,
+      "synthesis": "ladder",
+      "nodes": 3,
+      "rounds": 2,
+      "shots": 4,
+      "logical_qubits": 10,
+      "max_statevector_residual": 3.9157142308155145e-13
+    },
+    {
+      "baths": 3,
+      "synthesis": "ladder",
+      "nodes": 3,
+      "rounds": 2,
+      "shots": 4,
+      "logical_qubits": 11,
+      "max_statevector_residual": 3.911751695137584e-13
+    },
+    {
+      "baths": 1,
+      "synthesis": "compact",
+      "nodes": 3,
+      "rounds": 2,
+      "shots": 4,
+      "logical_qubits": 11,
+      "max_statevector_residual": 3.941447394815634e-13
+    },
+    {
+      "baths": 2,
+      "synthesis": "compact",
+      "nodes": 3,
+      "rounds": 2,
+      "shots": 4,
+      "logical_qubits": 12,
+      "max_statevector_residual": 3.9566959197647593e-13
+    },
+    {
+      "baths": 3,
+      "synthesis": "compact",
+      "nodes": 3,
+      "rounds": 2,
+      "shots": 4,
+      "logical_qubits": 13,
+      "max_statevector_residual": 3.9972073083565007e-13
+    }
+  ]
+}

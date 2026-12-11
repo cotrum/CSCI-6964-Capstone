@@ -1,0 +1,1058 @@
+{
+  "series": [
+    {
+      "sites": 2,
+      "width": 1,
+      "rounds": 0,
+      "energy": 0.0,
+      "ground": -0.82842712474619,
+      "fidelity": 0.4267766952966362
+    },
+    {
+      "sites": 2,
+      "width": 1,
+      "rounds": 1,
+      "energy": -0.3403636088101662,
+      "ground": -0.82842712474619,
+      "fidelity": 0.7376280643740657
+    },
+    {
+      "sites": 2,
+      "width": 1,
+      "rounds": 2,
+      "energy": -0.49759925273493977,
+      "ground": -0.82842712474619,
+      "fidelity": 0.8669813119515681
+    },
+    {
+      "sites": 2,
+      "width": 1,
+      "rounds": 3,
+      "energy": -0.579864583396067,
+      "ground": -0.82842712474619,
+      "fidelity": 0.9227796220161033
+    },
+    {
+      "sites": 2,
+      "width": 1,
+      "rounds": 4,
+      "energy": -0.6294199684691975,
+      "ground": -0.82842712474619,
+      "fidelity": 0.9485512602951726
+    },
+    {
+      "sites": 2,
+      "width": 1,
+      "rounds": 5,
+      "energy": -0.6636212478389467,
+      "ground": -0.82842712474619,
+      "fidelity": 0.9618189301555988
+    },
+    {
+      "sites": 2,
+      "width": 1,
+      "rounds": 6,
+      "energy": -0.6897621080811958,
+      "ground": -0.82842712474619,
+      "fidelity": 0.9696765787896684
+    },
+    {
+      "sites": 2,
+      "width": 1,
+      "rounds": 7,
+      "energy": -0.7108668164514313,
+      "ground": -0.82842712474619,
+      "fidelity": 0.975013853146699
+    },
+    {
+      "sites": 2,
+      "width": 1,
+      "rounds": 8,
+      "energy": -0.7283733293384889,
+      "ground": -0.82842712474619,
+      "fidelity": 0.9790259580694274
+    },
+    {
+      "sites": 2,
+      "width": 1,
+      "rounds": 9,
+      "energy": -0.7431295246529825,
+      "ground": -0.82842712474619,
+      "fidelity": 0.9822346688135863
+    },
+    {
+      "sites": 2,
+      "width": 1,
+      "rounds": 10,
+      "energy": -0.7556626856227043,
+      "ground": -0.82842712474619,
+      "fidelity": 0.9848893271025947
+    },
+    {
+      "sites": 2,
+      "width": 1,
+      "rounds": 11,
+      "energy": -0.7663314246936943,
+      "ground": -0.82842712474619,
+      "fidelity": 0.987122515366885
+    },
+    {
+      "sites": 2,
+      "width": 1,
+      "rounds": 12,
+      "energy": -0.7754245460023419,
+      "ground": -0.82842712474619,
+      "fidelity": 0.9890155884468852
+    },
+    {
+      "sites": 2,
+      "width": 2,
+      "rounds": 0,
+      "energy": 0.0,
+      "ground": -0.82842712474619,
+      "fidelity": 0.4267766952966362
+    },
+    {
+      "sites": 2,
+      "width": 2,
+      "rounds": 1,
+      "energy": -0.35165854001802166,
+      "ground": -0.82842712474619,
+      "fidelity": 0.7516364052805438
+    },
+    {
+      "sites": 2,
+      "width": 2,
+      "rounds": 2,
+      "energy": -0.5039248760983601,
+      "ground": -0.82842712474619,
+      "fidelity": 0.8772789430937331
+    },
+    {
+      "sites": 2,
+      "width": 2,
+      "rounds": 3,
+      "energy": -0.5803372814659248,
+      "ground": -0.82842712474619,
+      "fidelity": 0.9280889848997639
+    },
+    {
+      "sites": 2,
+      "width": 2,
+      "rounds": 4,
+      "energy": -0.6262516538863898,
+      "ground": -0.82842712474619,
+      "fidelity": 0.9505565987265198
+    },
+    {
+      "sites": 2,
+      "width": 2,
+      "rounds": 5,
+      "energy": -0.658555158706997,
+      "ground": -0.82842712474619,
+      "fidelity": 0.9620323449477329
+    },
+    {
+      "sites": 2,
+      "width": 2,
+      "rounds": 6,
+      "energy": -0.683735582217019,
+      "ground": -0.82842712474619,
+      "fidelity": 0.9690102124167531
+    },
+    {
+      "sites": 2,
+      "width": 2,
+      "rounds": 7,
+      "energy": -0.7044535825679297,
+      "ground": -0.82842712474619,
+      "fidelity": 0.97394906981376
+    },
+    {
+      "sites": 2,
+      "width": 2,
+      "rounds": 8,
+      "energy": -0.7219371349267409,
+      "ground": -0.82842712474619,
+      "fidelity": 0.977807826173392
+    },
+    {
+      "sites": 2,
+      "width": 2,
+      "rounds": 9,
+      "energy": -0.7368572968339338,
+      "ground": -0.82842712474619,
+      "fidelity": 0.9809850234068808
+    },
+    {
+      "sites": 2,
+      "width": 2,
+      "rounds": 10,
+      "energy": -0.7496514405906309,
+      "ground": -0.82842712474619,
+      "fidelity": 0.9836666629538284
+    },
+    {
+      "sites": 2,
+      "width": 2,
+      "rounds": 11,
+      "energy": -0.7606450515379686,
+      "ground": -0.82842712474619,
+      "fidelity": 0.9859551705394074
+    },
+    {
+      "sites": 2,
+      "width": 2,
+      "rounds": 12,
+      "energy": -0.7700997390434727,
+      "ground": -0.82842712474619,
+      "fidelity": 0.987917557667168
+    },
+    {
+      "sites": 4,
+      "width": 1,
+      "rounds": 0,
+      "energy": 0.0,
+      "ground": -1.953145308684548,
+      "fidelity": 0.2099521540501214
+    },
+    {
+      "sites": 4,
+      "width": 1,
+      "rounds": 1,
+      "energy": -0.29348290976022473,
+      "ground": -1.953145308684548,
+      "fidelity": 0.3605944619828609
+    },
+    {
+      "sites": 4,
+      "width": 1,
+      "rounds": 2,
+      "energy": -0.47633791759855054,
+      "ground": -1.953145308684548,
+      "fidelity": 0.4227961069566355
+    },
+    {
+      "sites": 4,
+      "width": 1,
+      "rounds": 3,
+      "energy": -0.6386264824285015,
+      "ground": -1.953145308684548,
+      "fidelity": 0.5022781464646209
+    },
+    {
+      "sites": 4,
+      "width": 1,
+      "rounds": 4,
+      "energy": -0.8042093337029173,
+      "ground": -1.953145308684548,
+      "fidelity": 0.5819248859059927
+    },
+    {
+      "sites": 4,
+      "width": 1,
+      "rounds": 5,
+      "energy": -0.9240914088718184,
+      "ground": -1.953145308684548,
+      "fidelity": 0.632700530186317
+    },
+    {
+      "sites": 4,
+      "width": 1,
+      "rounds": 6,
+      "energy": -1.011993080825116,
+      "ground": -1.953145308684548,
+      "fidelity": 0.6706636765832804
+    },
+    {
+      "sites": 4,
+      "width": 1,
+      "rounds": 7,
+      "energy": -1.091558717438529,
+      "ground": -1.953145308684548,
+      "fidelity": 0.7013569745480972
+    },
+    {
+      "sites": 4,
+      "width": 1,
+      "rounds": 8,
+      "energy": -1.1666112956374768,
+      "ground": -1.953145308684548,
+      "fidelity": 0.7296583222103489
+    },
+    {
+      "sites": 4,
+      "width": 1,
+      "rounds": 9,
+      "energy": -1.2297062461570842,
+      "ground": -1.953145308684548,
+      "fidelity": 0.7575635734930862
+    },
+    {
+      "sites": 4,
+      "width": 1,
+      "rounds": 10,
+      "energy": -1.2826237388804425,
+      "ground": -1.953145308684548,
+      "fidelity": 0.7814202878010328
+    },
+    {
+      "sites": 4,
+      "width": 1,
+      "rounds": 11,
+      "energy": -1.3291645105587473,
+      "ground": -1.953145308684548,
+      "fidelity": 0.800737940638375
+    },
+    {
+      "sites": 4,
+      "width": 1,
+      "rounds": 12,
+      "energy": -1.3706891324087866,
+      "ground": -1.953145308684548,
+      "fidelity": 0.8172804208370898
+    },
+    {
+      "sites": 4,
+      "width": 2,
+      "rounds": 0,
+      "energy": 0.0,
+      "ground": -1.953145308684548,
+      "fidelity": 0.2099521540501214
+    },
+    {
+      "sites": 4,
+      "width": 2,
+      "rounds": 1,
+      "energy": -0.30357774916307917,
+      "ground": -1.953145308684548,
+      "fidelity": 0.36734198359425946
+    },
+    {
+      "sites": 4,
+      "width": 2,
+      "rounds": 2,
+      "energy": -0.4849436983851977,
+      "ground": -1.953145308684548,
+      "fidelity": 0.4296210108694778
+    },
+    {
+      "sites": 4,
+      "width": 2,
+      "rounds": 3,
+      "energy": -0.6493395217898777,
+      "ground": -1.953145308684548,
+      "fidelity": 0.5108608831702836
+    },
+    {
+      "sites": 4,
+      "width": 2,
+      "rounds": 4,
+      "energy": -0.8139826273406701,
+      "ground": -1.953145308684548,
+      "fidelity": 0.5909018708483185
+    },
+    {
+      "sites": 4,
+      "width": 2,
+      "rounds": 5,
+      "energy": -0.932023107727972,
+      "ground": -1.953145308684548,
+      "fidelity": 0.6408927843314037
+    },
+    {
+      "sites": 4,
+      "width": 2,
+      "rounds": 6,
+      "energy": -1.0179125847348143,
+      "ground": -1.953145308684548,
+      "fidelity": 0.6781678067117011
+    },
+    {
+      "sites": 4,
+      "width": 2,
+      "rounds": 7,
+      "energy": -1.0958337143945782,
+      "ground": -1.953145308684548,
+      "fidelity": 0.7083423732662191
+    },
+    {
+      "sites": 4,
+      "width": 2,
+      "rounds": 8,
+      "energy": -1.1693016861812022,
+      "ground": -1.953145308684548,
+      "fidelity": 0.7358554951673475
+    },
+    {
+      "sites": 4,
+      "width": 2,
+      "rounds": 9,
+      "energy": -1.2304283059597523,
+      "ground": -1.953145308684548,
+      "fidelity": 0.7625336766939358
+    },
+    {
+      "sites": 4,
+      "width": 2,
+      "rounds": 10,
+      "energy": -1.2815276037833152,
+      "ground": -1.953145308684548,
+      "fidelity": 0.785163549239348
+    },
+    {
+      "sites": 4,
+      "width": 2,
+      "rounds": 11,
+      "energy": -1.326632870516939,
+      "ground": -1.953145308684548,
+      "fidelity": 0.8034412627497243
+    },
+    {
+      "sites": 4,
+      "width": 2,
+      "rounds": 12,
+      "energy": -1.366709838055327,
+      "ground": -1.953145308684548,
+      "fidelity": 0.8191032592263681
+    }
+  ],
+  "refinement": [
+    {
+      "width": 1,
+      "step": 2.0,
+      "trace_distance": 0.042818648329048824
+    },
+    {
+      "width": 1,
+      "step": 1.0,
+      "trace_distance": 0.020308111916412352
+    },
+    {
+      "width": 1,
+      "step": 0.5,
+      "trace_distance": 0.008929402721380715
+    },
+    {
+      "width": 1,
+      "step": 0.25,
+      "trace_distance": 0.004299832441786515
+    },
+    {
+      "width": 1,
+      "step": 0.125,
+      "trace_distance": 0.0021169198901013287
+    },
+    {
+      "width": 2,
+      "step": 2.0,
+      "trace_distance": 0.03299537756417562
+    },
+    {
+      "width": 2,
+      "step": 1.0,
+      "trace_distance": 0.016939669854045436
+    },
+    {
+      "width": 2,
+      "step": 0.5,
+      "trace_distance": 0.007379224087985226
+    },
+    {
+      "width": 2,
+      "step": 0.25,
+      "trace_distance": 0.0035494148338301853
+    },
+    {
+      "width": 2,
+      "step": 0.125,
+      "trace_distance": 0.0017497384023028226
+    }
+  ],
+  "filters": [
+    {
+      "name": "sharp",
+      "ground_excitation_rate": 3.969388635156127e-31,
+      "uphill_fraction": 5.115290371918196e-31
+    },
+    {
+      "name": "paper_erf",
+      "ground_excitation_rate": 1.3940440867946707e-14,
+      "uphill_fraction": 1.9389669524132906e-06
+    },
+    {
+      "name": "two_tap",
+      "ground_excitation_rate": 0.27210298620945583,
+      "uphill_fraction": 0.1679945087633169
+    },
+    {
+      "name": "paper_grid",
+      "ground_excitation_rate": 0.01288434411314647,
+      "uphill_fraction": 0.052202476537155436
+    }
+  ],
+  "profiles": [
+    {
+      "name": "sharp",
+      "initial": "neel",
+      "rounds": 0,
+      "energy": 0.0,
+      "fidelity": 0.2099521540501214
+    },
+    {
+      "name": "sharp",
+      "initial": "neel",
+      "rounds": 1,
+      "energy": -0.2025350002054459,
+      "fidelity": 0.23463082387363052
+    },
+    {
+      "name": "sharp",
+      "initial": "neel",
+      "rounds": 2,
+      "energy": -0.3288523708110401,
+      "fidelity": 0.23589068486701895
+    },
+    {
+      "name": "sharp",
+      "initial": "neel",
+      "rounds": 4,
+      "energy": -0.39371089095084527,
+      "fidelity": 0.23874945926417582
+    },
+    {
+      "name": "sharp",
+      "initial": "neel",
+      "rounds": 8,
+      "energy": -0.6745047982759325,
+      "fidelity": 0.26094164824232324
+    },
+    {
+      "name": "sharp",
+      "initial": "neel",
+      "rounds": 16,
+      "energy": -0.9623761187410197,
+      "fidelity": 0.2849083794890536
+    },
+    {
+      "name": "sharp",
+      "initial": "neel",
+      "rounds": 32,
+      "energy": -1.2096447118813423,
+      "fidelity": 0.31148925362693586
+    },
+    {
+      "name": "sharp",
+      "initial": "neel",
+      "rounds": 64,
+      "energy": -1.3312126427446176,
+      "fidelity": 0.3285270674131651
+    },
+    {
+      "name": "sharp",
+      "initial": "neel",
+      "rounds": 100,
+      "energy": -1.353187976683642,
+      "fidelity": 0.3324791628299546
+    },
+    {
+      "name": "sharp",
+      "initial": "neel",
+      "rounds": 200,
+      "energy": -1.3574647526987678,
+      "fidelity": 0.33332631854877104
+    },
+    {
+      "name": "sharp",
+      "initial": "orthogonal_singlet",
+      "rounds": 0,
+      "energy": 3.4593547878991298,
+      "fidelity": 7.785472165239038e-18
+    },
+    {
+      "name": "sharp",
+      "initial": "orthogonal_singlet",
+      "rounds": 1,
+      "energy": 2.4728010916484466,
+      "fidelity": 0.12388679327943417
+    },
+    {
+      "name": "sharp",
+      "initial": "orthogonal_singlet",
+      "rounds": 2,
+      "energy": 1.7323307118751956,
+      "fidelity": 0.20185865535409836
+    },
+    {
+      "name": "sharp",
+      "initial": "orthogonal_singlet",
+      "rounds": 4,
+      "energy": 1.4706289971120756,
+      "fidelity": 0.25137379903809715
+    },
+    {
+      "name": "sharp",
+      "initial": "orthogonal_singlet",
+      "rounds": 8,
+      "energy": 0.41451982240912577,
+      "fidelity": 0.44438879245704804
+    },
+    {
+      "name": "sharp",
+      "initial": "orthogonal_singlet",
+      "rounds": 16,
+      "energy": -0.43679341349628675,
+      "fidelity": 0.6229225169738443
+    },
+    {
+      "name": "sharp",
+      "initial": "orthogonal_singlet",
+      "rounds": 32,
+      "energy": -1.3138306112071763,
+      "fidelity": 0.8276108165180822
+    },
+    {
+      "name": "sharp",
+      "initial": "orthogonal_singlet",
+      "rounds": 64,
+      "energy": -1.8334264386507817,
+      "fidelity": 0.9641424212126734
+    },
+    {
+      "name": "sharp",
+      "initial": "orthogonal_singlet",
+      "rounds": 100,
+      "energy": -1.9334159059618048,
+      "fidelity": 0.9936667214377097
+    },
+    {
+      "name": "sharp",
+      "initial": "orthogonal_singlet",
+      "rounds": 200,
+      "energy": -1.952990416543973,
+      "fidelity": 0.9999481687056927
+    },
+    {
+      "name": "paper_erf",
+      "initial": "neel",
+      "rounds": 0,
+      "energy": 0.0,
+      "fidelity": 0.2099521540501214
+    },
+    {
+      "name": "paper_erf",
+      "initial": "neel",
+      "rounds": 1,
+      "energy": -0.19324763128721845,
+      "fidelity": 0.23134253259086765
+    },
+    {
+      "name": "paper_erf",
+      "initial": "neel",
+      "rounds": 2,
+      "energy": -0.3189511601145938,
+      "fidelity": 0.2337864105494282
+    },
+    {
+      "name": "paper_erf",
+      "initial": "neel",
+      "rounds": 4,
+      "energy": -0.3800666438531798,
+      "fidelity": 0.2359446793613229
+    },
+    {
+      "name": "paper_erf",
+      "initial": "neel",
+      "rounds": 8,
+      "energy": -0.657312362019761,
+      "fidelity": 0.2614804405734178
+    },
+    {
+      "name": "paper_erf",
+      "initial": "neel",
+      "rounds": 16,
+      "energy": -0.9473816238986215,
+      "fidelity": 0.2888529896603221
+    },
+    {
+      "name": "paper_erf",
+      "initial": "neel",
+      "rounds": 32,
+      "energy": -1.1898239896633267,
+      "fidelity": 0.31358092972916246
+    },
+    {
+      "name": "paper_erf",
+      "initial": "neel",
+      "rounds": 64,
+      "energy": -1.3233500343858076,
+      "fidelity": 0.3292080390423949
+    },
+    {
+      "name": "paper_erf",
+      "initial": "neel",
+      "rounds": 100,
+      "energy": -1.3501923698899676,
+      "fidelity": 0.33237509854075903
+    },
+    {
+      "name": "paper_erf",
+      "initial": "neel",
+      "rounds": 200,
+      "energy": -1.3555447774482123,
+      "fidelity": 0.3329173871785856
+    },
+    {
+      "name": "paper_erf",
+      "initial": "orthogonal_singlet",
+      "rounds": 0,
+      "energy": 3.4593547878991298,
+      "fidelity": 7.785472165239038e-18
+    },
+    {
+      "name": "paper_erf",
+      "initial": "orthogonal_singlet",
+      "rounds": 1,
+      "energy": 2.402799271572482,
+      "fidelity": 0.13114784518180278
+    },
+    {
+      "name": "paper_erf",
+      "initial": "orthogonal_singlet",
+      "rounds": 2,
+      "energy": 1.681345723321841,
+      "fidelity": 0.21449136818166883
+    },
+    {
+      "name": "paper_erf",
+      "initial": "orthogonal_singlet",
+      "rounds": 4,
+      "energy": 1.4591630817660741,
+      "fidelity": 0.2579491367258359
+    },
+    {
+      "name": "paper_erf",
+      "initial": "orthogonal_singlet",
+      "rounds": 8,
+      "energy": 0.33647695641942893,
+      "fidelity": 0.46225200965011903
+    },
+    {
+      "name": "paper_erf",
+      "initial": "orthogonal_singlet",
+      "rounds": 16,
+      "energy": -0.5886848769032414,
+      "fidelity": 0.6483112183423466
+    },
+    {
+      "name": "paper_erf",
+      "initial": "orthogonal_singlet",
+      "rounds": 32,
+      "energy": -1.4241823597340602,
+      "fidelity": 0.8489970139560042
+    },
+    {
+      "name": "paper_erf",
+      "initial": "orthogonal_singlet",
+      "rounds": 64,
+      "energy": -1.859748009473157,
+      "fidelity": 0.9706982802797862
+    },
+    {
+      "name": "paper_erf",
+      "initial": "orthogonal_singlet",
+      "rounds": 100,
+      "energy": -1.934622130824105,
+      "fidelity": 0.9941581123598928
+    },
+    {
+      "name": "paper_erf",
+      "initial": "orthogonal_singlet",
+      "rounds": 200,
+      "energy": -1.9482307370246439,
+      "fidelity": 0.9987222195622325
+    },
+    {
+      "name": "two_tap",
+      "initial": "neel",
+      "rounds": 0,
+      "energy": 0.0,
+      "fidelity": 0.2099521540501214
+    },
+    {
+      "name": "two_tap",
+      "initial": "neel",
+      "rounds": 1,
+      "energy": 0.2971604988496831,
+      "fidelity": 0.1809784392303935
+    },
+    {
+      "name": "two_tap",
+      "initial": "neel",
+      "rounds": 2,
+      "energy": 0.4112027618190492,
+      "fidelity": 0.16076176098826886
+    },
+    {
+      "name": "two_tap",
+      "initial": "neel",
+      "rounds": 4,
+      "energy": 0.5347447439394488,
+      "fidelity": 0.13631971422002886
+    },
+    {
+      "name": "two_tap",
+      "initial": "neel",
+      "rounds": 8,
+      "energy": 0.6450032071452229,
+      "fidelity": 0.12720255030424
+    },
+    {
+      "name": "two_tap",
+      "initial": "neel",
+      "rounds": 16,
+      "energy": 0.7923952609030785,
+      "fidelity": 0.10996001014124208
+    },
+    {
+      "name": "two_tap",
+      "initial": "neel",
+      "rounds": 32,
+      "energy": 0.8551639413912164,
+      "fidelity": 0.10342741715883433
+    },
+    {
+      "name": "two_tap",
+      "initial": "neel",
+      "rounds": 64,
+      "energy": 0.858792553233604,
+      "fidelity": 0.10291771740727065
+    },
+    {
+      "name": "two_tap",
+      "initial": "neel",
+      "rounds": 100,
+      "energy": 0.8562913818144352,
+      "fidelity": 0.1029285310946168
+    },
+    {
+      "name": "two_tap",
+      "initial": "neel",
+      "rounds": 200,
+      "energy": 0.8557259456336175,
+      "fidelity": 0.10292989669648657
+    },
+    {
+      "name": "two_tap",
+      "initial": "orthogonal_singlet",
+      "rounds": 0,
+      "energy": 3.4593547878991298,
+      "fidelity": 7.785472165239038e-18
+    },
+    {
+      "name": "two_tap",
+      "initial": "orthogonal_singlet",
+      "rounds": 1,
+      "energy": 2.8358688267551564,
+      "fidelity": 0.1267145897178158
+    },
+    {
+      "name": "two_tap",
+      "initial": "orthogonal_singlet",
+      "rounds": 2,
+      "energy": 2.546609251390305,
+      "fidelity": 0.18391882142708682
+    },
+    {
+      "name": "two_tap",
+      "initial": "orthogonal_singlet",
+      "rounds": 4,
+      "energy": 2.323253602538922,
+      "fidelity": 0.20004307707565583
+    },
+    {
+      "name": "two_tap",
+      "initial": "orthogonal_singlet",
+      "rounds": 8,
+      "energy": 1.8268369244592826,
+      "fidelity": 0.2600302130678073
+    },
+    {
+      "name": "two_tap",
+      "initial": "orthogonal_singlet",
+      "rounds": 16,
+      "energy": 1.5899790862721759,
+      "fidelity": 0.2886661958800009
+    },
+    {
+      "name": "two_tap",
+      "initial": "orthogonal_singlet",
+      "rounds": 32,
+      "energy": 1.3787609543731507,
+      "fidelity": 0.3042265589355784
+    },
+    {
+      "name": "two_tap",
+      "initial": "orthogonal_singlet",
+      "rounds": 64,
+      "energy": 1.2866618247299426,
+      "fidelity": 0.30841501475165095
+    },
+    {
+      "name": "two_tap",
+      "initial": "orthogonal_singlet",
+      "rounds": 100,
+      "energy": 1.2772218919544451,
+      "fidelity": 0.3087622241263157
+    },
+    {
+      "name": "two_tap",
+      "initial": "orthogonal_singlet",
+      "rounds": 200,
+      "energy": 1.2764656001877084,
+      "fidelity": 0.3087896737361641
+    },
+    {
+      "name": "paper_grid",
+      "initial": "neel",
+      "rounds": 0,
+      "energy": 0.0,
+      "fidelity": 0.2099521540501214
+    },
+    {
+      "name": "paper_grid",
+      "initial": "neel",
+      "rounds": 1,
+      "energy": -0.038129399147863174,
+      "fidelity": 0.21298150449387895
+    },
+    {
+      "name": "paper_grid",
+      "initial": "neel",
+      "rounds": 2,
+      "energy": -0.23091844839662856,
+      "fidelity": 0.21968116177303929
+    },
+    {
+      "name": "paper_grid",
+      "initial": "neel",
+      "rounds": 4,
+      "energy": -0.2742646748620278,
+      "fidelity": 0.2202019419134272
+    },
+    {
+      "name": "paper_grid",
+      "initial": "neel",
+      "rounds": 8,
+      "energy": -0.5115217621932993,
+      "fidelity": 0.24017209641226506
+    },
+    {
+      "name": "paper_grid",
+      "initial": "neel",
+      "rounds": 16,
+      "energy": -0.7565415738854933,
+      "fidelity": 0.25601651629227756
+    },
+    {
+      "name": "paper_grid",
+      "initial": "neel",
+      "rounds": 32,
+      "energy": -0.9181727104710121,
+      "fidelity": 0.26300428897188693
+    },
+    {
+      "name": "paper_grid",
+      "initial": "neel",
+      "rounds": 64,
+      "energy": -0.9902344806987291,
+      "fidelity": 0.26359416851354195
+    },
+    {
+      "name": "paper_grid",
+      "initial": "neel",
+      "rounds": 100,
+      "energy": -1.0015385568147646,
+      "fidelity": 0.2622752472687902
+    },
+    {
+      "name": "paper_grid",
+      "initial": "neel",
+      "rounds": 200,
+      "energy": -1.0034154313776162,
+      "fidelity": 0.26150580717247984
+    },
+    {
+      "name": "paper_grid",
+      "initial": "orthogonal_singlet",
+      "rounds": 0,
+      "energy": 3.4593547878991298,
+      "fidelity": 7.785472165239038e-18
+    },
+    {
+      "name": "paper_grid",
+      "initial": "orthogonal_singlet",
+      "rounds": 1,
+      "energy": 2.240135467750772,
+      "fidelity": 0.17496794558577114
+    },
+    {
+      "name": "paper_grid",
+      "initial": "orthogonal_singlet",
+      "rounds": 2,
+      "energy": 1.5480134720563299,
+      "fidelity": 0.2546429628845936
+    },
+    {
+      "name": "paper_grid",
+      "initial": "orthogonal_singlet",
+      "rounds": 4,
+      "energy": 1.4213650830994475,
+      "fidelity": 0.2716902747849669
+    },
+    {
+      "name": "paper_grid",
+      "initial": "orthogonal_singlet",
+      "rounds": 8,
+      "energy": 0.36011811163291274,
+      "fidelity": 0.4347434694031252
+    },
+    {
+      "name": "paper_grid",
+      "initial": "orthogonal_singlet",
+      "rounds": 16,
+      "energy": -0.5215230347243607,
+      "fidelity": 0.571876245216447
+    },
+    {
+      "name": "paper_grid",
+      "initial": "orthogonal_singlet",
+      "rounds": 32,
+      "energy": -1.1882034756138298,
+      "fidelity": 0.7008129346782329
+    },
+    {
+      "name": "paper_grid",
+      "initial": "orthogonal_singlet",
+      "rounds": 64,
+      "energy": -1.4768566739975117,
+      "fidelity": 0.7679935785188385
+    },
+    {
+      "name": "paper_grid",
+      "initial": "orthogonal_singlet",
+      "rounds": 100,
+      "energy": -1.5210682742395765,
+      "fidelity": 0.7808952908890163
+    },
+    {
+      "name": "paper_grid",
+      "initial": "orthogonal_singlet",
+      "rounds": 200,
+      "energy": -1.5307609809629559,
+      "fidelity": 0.7843461192476248
+    }
+  ],
+  "paper_bandwidth": 5.9531453086845545,
+  "paper_gap": 0.5402466127654553
+}

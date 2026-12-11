@@ -1,0 +1,582 @@
+{
+  "backend": "ibm_rensselaer",
+  "instance_name": "CSCI-4620-dedicated",
+  "tags": [
+    "qcog-f26-lindblad-cotrum-azizm2",
+    "qcog-f26-lindblad-cotrum-azizm2-dynamic"
+  ],
+  "shots": 4096,
+  "suite": "dynamic",
+  "seed": 6964,
+  "optimization_level": 2,
+  "options": {
+    "environment": {
+      "job_tags": [
+        "qcog-f26-lindblad-cotrum-azizm2",
+        "qcog-f26-lindblad-cotrum-azizm2-dynamic"
+      ]
+    },
+    "twirling": {
+      "enable_gates": false,
+      "enable_measure": false
+    },
+    "dynamical_decoupling": {
+      "enable": false
+    }
+  },
+  "versions": {
+    "qiskit": "2.6.2",
+    "qiskit-aer": "0.18.2",
+    "qiskit-ibm-runtime": "0.51.0"
+  },
+  "prepared_utc": "2026-12-10T05:47:09.463600+00:00",
+  "circuits": [
+    {
+      "case": {
+        "family": "chain",
+        "sites": 4,
+        "protocol": "collective",
+        "rounds": 1,
+        "basis": "X",
+        "synthesis": "ladder"
+      },
+      "key": "chain_4_collective_1_X_ladder",
+      "logical_width": 9,
+      "initial_layout": [
+        31,
+        32,
+        33,
+        34,
+        41,
+        42,
+        43,
+        44,
+        30
+      ],
+      "final_layout": [
+        31,
+        32,
+        33,
+        34,
+        41,
+        42,
+        43,
+        44,
+        40
+      ],
+      "logical": {
+        "depth": 103,
+        "operations": {
+          "x": 4,
+          "h": 80,
+          "cx": 48,
+          "rz": 12,
+          "sdg": 16,
+          "s": 16,
+          "xx_plus_yy": 22,
+          "cp": 12,
+          "measure": 9
+        },
+        "two_qubit": 82,
+        "entangling_support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "multi_qubit": 0
+      },
+      "isa": {
+        "depth": 244,
+        "operations": {
+          "x": 13,
+          "rz": 238,
+          "sx": 274,
+          "cz": 119,
+          "measure": 9
+        },
+        "two_qubit": 119,
+        "entangling_support": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          40,
+          41,
+          42,
+          43,
+          44
+        ],
+        "multi_qubit": 0
+      },
+      "compile_cpu_s": 0.02857412399999948,
+      "compile_wall_s": 0.0278590929992788
+    },
+    {
+      "case": {
+        "family": "chain",
+        "sites": 4,
+        "protocol": "collective",
+        "rounds": 1,
+        "basis": "Y",
+        "synthesis": "ladder"
+      },
+      "key": "chain_4_collective_1_Y_ladder",
+      "logical_width": 9,
+      "initial_layout": [
+        31,
+        32,
+        33,
+        34,
+        41,
+        42,
+        43,
+        44,
+        30
+      ],
+      "final_layout": [
+        31,
+        32,
+        33,
+        34,
+        41,
+        42,
+        43,
+        44,
+        40
+      ],
+      "logical": {
+        "depth": 104,
+        "operations": {
+          "x": 4,
+          "h": 80,
+          "cx": 48,
+          "rz": 12,
+          "sdg": 24,
+          "s": 16,
+          "xx_plus_yy": 22,
+          "cp": 12,
+          "measure": 9
+        },
+        "two_qubit": 82,
+        "entangling_support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "multi_qubit": 0
+      },
+      "isa": {
+        "depth": 244,
+        "operations": {
+          "x": 13,
+          "rz": 238,
+          "sx": 274,
+          "cz": 119,
+          "measure": 9
+        },
+        "two_qubit": 119,
+        "entangling_support": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          40,
+          41,
+          42,
+          43,
+          44
+        ],
+        "multi_qubit": 0
+      },
+      "compile_cpu_s": 0.018722834000000077,
+      "compile_wall_s": 0.017716125999868382
+    },
+    {
+      "case": {
+        "family": "chain",
+        "sites": 4,
+        "protocol": "collective",
+        "rounds": 1,
+        "basis": "Z",
+        "synthesis": "ladder"
+      },
+      "key": "chain_4_collective_1_Z_ladder",
+      "logical_width": 9,
+      "initial_layout": [
+        31,
+        32,
+        33,
+        34,
+        41,
+        42,
+        43,
+        44,
+        30
+      ],
+      "final_layout": [
+        31,
+        32,
+        33,
+        34,
+        41,
+        42,
+        43,
+        44,
+        40
+      ],
+      "logical": {
+        "depth": 102,
+        "operations": {
+          "x": 4,
+          "h": 72,
+          "cx": 48,
+          "rz": 12,
+          "sdg": 16,
+          "s": 16,
+          "xx_plus_yy": 22,
+          "cp": 12,
+          "measure": 9
+        },
+        "two_qubit": 82,
+        "entangling_support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "multi_qubit": 0
+      },
+      "isa": {
+        "depth": 235,
+        "operations": {
+          "x": 14,
+          "rz": 225,
+          "sx": 256,
+          "cz": 111,
+          "measure": 9
+        },
+        "two_qubit": 111,
+        "entangling_support": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          40,
+          41,
+          42,
+          43,
+          44
+        ],
+        "multi_qubit": 0
+      },
+      "compile_cpu_s": 0.01593571500000035,
+      "compile_wall_s": 0.01540571599980467
+    },
+    {
+      "case": {
+        "family": "chain",
+        "sites": 4,
+        "protocol": "collective",
+        "rounds": 1,
+        "basis": "X",
+        "synthesis": "compact"
+      },
+      "key": "chain_4_collective_1_X_compact",
+      "logical_width": 11,
+      "initial_layout": [
+        31,
+        32,
+        33,
+        34,
+        41,
+        42,
+        43,
+        44,
+        30,
+        20,
+        21
+      ],
+      "final_layout": [
+        30,
+        41,
+        33,
+        34,
+        31,
+        42,
+        43,
+        44,
+        20,
+        32,
+        21
+      ],
+      "logical": {
+        "depth": 182,
+        "operations": {
+          "x": 4,
+          "h": 224,
+          "cx": 96,
+          "measure": 57,
+          "if_else": 60,
+          "sdg": 16,
+          "s": 16,
+          "xx_plus_yy": 22,
+          "cp": 12
+        },
+        "two_qubit": 130,
+        "entangling_support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "multi_qubit": 0
+      },
+      "isa": {
+        "depth": 469,
+        "operations": {
+          "sx": 519,
+          "rz": 474,
+          "cz": 220,
+          "x": 7,
+          "measure": 57,
+          "if_else": 60
+        },
+        "two_qubit": 220,
+        "entangling_support": [
+          20,
+          21,
+          30,
+          31,
+          32,
+          33,
+          34,
+          41,
+          42,
+          43,
+          44
+        ],
+        "multi_qubit": 0
+      },
+      "compile_cpu_s": 0.1046261209999999,
+      "compile_wall_s": 0.09564098299961188
+    },
+    {
+      "case": {
+        "family": "chain",
+        "sites": 4,
+        "protocol": "collective",
+        "rounds": 1,
+        "basis": "Y",
+        "synthesis": "compact"
+      },
+      "key": "chain_4_collective_1_Y_compact",
+      "logical_width": 11,
+      "initial_layout": [
+        31,
+        32,
+        33,
+        34,
+        41,
+        42,
+        43,
+        44,
+        30,
+        20,
+        21
+      ],
+      "final_layout": [
+        30,
+        41,
+        33,
+        34,
+        31,
+        42,
+        43,
+        44,
+        20,
+        32,
+        21
+      ],
+      "logical": {
+        "depth": 183,
+        "operations": {
+          "x": 4,
+          "h": 224,
+          "cx": 96,
+          "measure": 57,
+          "if_else": 60,
+          "sdg": 24,
+          "s": 16,
+          "xx_plus_yy": 22,
+          "cp": 12
+        },
+        "two_qubit": 130,
+        "entangling_support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "multi_qubit": 0
+      },
+      "isa": {
+        "depth": 469,
+        "operations": {
+          "sx": 519,
+          "rz": 474,
+          "cz": 220,
+          "x": 7,
+          "measure": 57,
+          "if_else": 60
+        },
+        "two_qubit": 220,
+        "entangling_support": [
+          20,
+          21,
+          30,
+          31,
+          32,
+          33,
+          34,
+          41,
+          42,
+          43,
+          44
+        ],
+        "multi_qubit": 0
+      },
+      "compile_cpu_s": 0.10819452399999996,
+      "compile_wall_s": 0.09989406400200096
+    },
+    {
+      "case": {
+        "family": "chain",
+        "sites": 4,
+        "protocol": "collective",
+        "rounds": 1,
+        "basis": "Z",
+        "synthesis": "compact"
+      },
+      "key": "chain_4_collective_1_Z_compact",
+      "logical_width": 11,
+      "initial_layout": [
+        31,
+        32,
+        33,
+        34,
+        41,
+        42,
+        43,
+        44,
+        30,
+        20,
+        21
+      ],
+      "final_layout": [
+        30,
+        31,
+        32,
+        33,
+        41,
+        42,
+        43,
+        44,
+        20,
+        34,
+        21
+      ],
+      "logical": {
+        "depth": 181,
+        "operations": {
+          "x": 4,
+          "h": 216,
+          "cx": 96,
+          "measure": 57,
+          "if_else": 60,
+          "sdg": 16,
+          "s": 16,
+          "xx_plus_yy": 22,
+          "cp": 12
+        },
+        "two_qubit": 130,
+        "entangling_support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "multi_qubit": 0
+      },
+      "isa": {
+        "depth": 451,
+        "operations": {
+          "sx": 496,
+          "rz": 458,
+          "cz": 209,
+          "x": 9,
+          "measure": 57,
+          "if_else": 60
+        },
+        "two_qubit": 209,
+        "entangling_support": [
+          20,
+          21,
+          30,
+          31,
+          32,
+          33,
+          34,
+          41,
+          42,
+          43,
+          44
+        ],
+        "multi_qubit": 0
+      },
+      "compile_cpu_s": 0.10576541000000006,
+      "compile_wall_s": 0.09697180699731689
+    }
+  ],
+  "job_id": "dcd3pn8290vc7396f3g0"
+}
