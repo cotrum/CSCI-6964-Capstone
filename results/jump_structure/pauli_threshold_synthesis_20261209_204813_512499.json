@@ -1,0 +1,397 @@
+{
+  "experiment": "four-site thresholded Pauli jump synthesis",
+  "reference": "exact energy-filtered jump, exact sector ancilla unitary, and exact sparse identity extension",
+  "attempts": [
+    {
+      "candidate": "A",
+      "coupling": "n_(0,up)",
+      "threshold": 0.001,
+      "method": "coefficient-threshold Pauli Lie-Trotter",
+      "exact_pauli_terms": 2112,
+      "retained_pauli_terms": 448,
+      "fully_commuting_group_count": null,
+      "discarded_pauli_terms": 1664,
+      "generator_dilation_frobenius_error": 0.34224118614990223,
+      "generator_dilation_spectral_error": 0.07069408466568748,
+      "dt": 0.5,
+      "trotter_repetitions": 4,
+      "transpiler_settings": {
+        "qiskit_version": "2.6.2",
+        "basis_gates": [
+          "rz",
+          "sx",
+          "x",
+          "cx"
+        ],
+        "optimization_level": 1,
+        "seed_transpiler": 42,
+        "approximation_degree": 1.0,
+        "coupling_map": null
+      },
+      "resources": {
+        "depth": 14309,
+        "total_gates": 22654,
+        "cz": 0,
+        "cx": 6732,
+        "swap": 0,
+        "active_qubits": 9,
+        "width": 9,
+        "operation_counts": {
+          "cx": 6732,
+          "rz": 10332,
+          "sx": 5590
+        }
+      },
+      "thresholding_seconds": 0.000145334008266218,
+      "transpilation_seconds": 0.9733757499925559,
+      "validation_seconds": 1.5426640829973621,
+      "rss_baseline_mb": 95.0,
+      "rss_sampled_peak_mb": 206.4375,
+      "state_validation": {
+        "coherent_sector": {
+          "output_vector_l2_error": 0.02535345078061083,
+          "channel_trace_distance": 0.011614411470426937,
+          "sector_leakage_norm": 2.6737452999598725e-07
+        },
+        "first_occupation_basis_state": {
+          "output_vector_l2_error": 0.024839925241427162,
+          "channel_trace_distance": 0.00956087180521126,
+          "sector_leakage_norm": 1.6086937897435571e-07
+        },
+        "ground_state": {
+          "output_vector_l2_error": 0.024752162892109186,
+          "channel_trace_distance": 0.0032802206535087917,
+          "sector_leakage_norm": 9.814196700286009e-08
+        }
+      },
+      "additional_ancillas": 0
+    },
+    {
+      "candidate": "A",
+      "coupling": "n_(0,up)",
+      "threshold": 0.01,
+      "method": "coefficient-threshold Pauli Lie-Trotter",
+      "exact_pauli_terms": 2112,
+      "retained_pauli_terms": 36,
+      "fully_commuting_group_count": null,
+      "discarded_pauli_terms": 2076,
+      "generator_dilation_frobenius_error": 1.7617050319202179,
+      "generator_dilation_spectral_error": 0.30130691758968725,
+      "dt": 0.5,
+      "trotter_repetitions": 4,
+      "transpiler_settings": {
+        "qiskit_version": "2.6.2",
+        "basis_gates": [
+          "rz",
+          "sx",
+          "x",
+          "cx"
+        ],
+        "optimization_level": 1,
+        "seed_transpiler": 42,
+        "approximation_degree": 1.0,
+        "coupling_map": null
+      },
+      "resources": {
+        "depth": 444,
+        "total_gates": 627,
+        "cz": 0,
+        "cx": 184,
+        "swap": 0,
+        "active_qubits": 9,
+        "width": 9,
+        "operation_counts": {
+          "rz": 267,
+          "sx": 176,
+          "cx": 184
+        }
+      },
+      "thresholding_seconds": 8.924999565351754e-05,
+      "transpilation_seconds": 0.005759917010436766,
+      "validation_seconds": 0.0742884170031175,
+      "rss_baseline_mb": 213.140625,
+      "rss_sampled_peak_mb": 217.40625,
+      "state_validation": {
+        "coherent_sector": {
+          "output_vector_l2_error": 0.12061674687443384,
+          "channel_trace_distance": 0.04732682984736507,
+          "sector_leakage_norm": 6.425550844833789e-15
+        },
+        "first_occupation_basis_state": {
+          "output_vector_l2_error": 0.10113166013288981,
+          "channel_trace_distance": 0.03125487338419013,
+          "sector_leakage_norm": 7.817667803849304e-15
+        },
+        "ground_state": {
+          "output_vector_l2_error": 0.12127593090670354,
+          "channel_trace_distance": 0.022169146560730123,
+          "sector_leakage_norm": 5.042098017363499e-15
+        }
+      },
+      "additional_ancillas": 0
+    },
+    {
+      "candidate": "B",
+      "coupling": "bond hopping (0,1), spin up",
+      "threshold": 0.001,
+      "method": "coefficient-threshold Pauli Lie-Trotter",
+      "exact_pauli_terms": 3968,
+      "retained_pauli_terms": 1240,
+      "fully_commuting_group_count": null,
+      "discarded_pauli_terms": 2728,
+      "generator_dilation_frobenius_error": 0.5669993959654775,
+      "generator_dilation_spectral_error": 0.12299848762931716,
+      "dt": 0.5,
+      "trotter_repetitions": 4,
+      "transpiler_settings": {
+        "qiskit_version": "2.6.2",
+        "basis_gates": [
+          "rz",
+          "sx",
+          "x",
+          "cx"
+        ],
+        "optimization_level": 1,
+        "seed_transpiler": 42,
+        "approximation_degree": 1.0,
+        "coupling_map": null
+      },
+      "resources": {
+        "depth": 49697,
+        "total_gates": 81081,
+        "cz": 0,
+        "cx": 24298,
+        "swap": 0,
+        "active_qubits": 9,
+        "width": 9,
+        "operation_counts": {
+          "rz": 38274,
+          "sx": 18508,
+          "cx": 24298,
+          "x": 1
+        }
+      },
+      "thresholding_seconds": 0.00020733400015160441,
+      "transpilation_seconds": 1.5712914999894565,
+      "validation_seconds": 5.483886750007514,
+      "rss_baseline_mb": 217.46875,
+      "rss_sampled_peak_mb": 493.78125,
+      "state_validation": {
+        "coherent_sector": {
+          "output_vector_l2_error": 0.048328854871726286,
+          "channel_trace_distance": 0.030010295346323355,
+          "sector_leakage_norm": 5.036295042063065e-07
+        },
+        "first_occupation_basis_state": {
+          "output_vector_l2_error": 0.039687023831023995,
+          "channel_trace_distance": 0.012882351922577003,
+          "sector_leakage_norm": 8.988334109580219e-07
+        },
+        "ground_state": {
+          "output_vector_l2_error": 0.053397161658165986,
+          "channel_trace_distance": 0.012733327494968659,
+          "sector_leakage_norm": 2.980559466071525e-07
+        }
+      },
+      "additional_ancillas": 0
+    },
+    {
+      "candidate": "B",
+      "coupling": "bond hopping (0,1), spin up",
+      "threshold": 0.01,
+      "method": "coefficient-threshold Pauli Lie-Trotter",
+      "exact_pauli_terms": 3968,
+      "retained_pauli_terms": 56,
+      "fully_commuting_group_count": null,
+      "discarded_pauli_terms": 3912,
+      "generator_dilation_frobenius_error": 2.1939341221906585,
+      "generator_dilation_spectral_error": 0.447901419670371,
+      "dt": 0.5,
+      "trotter_repetitions": 4,
+      "transpiler_settings": {
+        "qiskit_version": "2.6.2",
+        "basis_gates": [
+          "rz",
+          "sx",
+          "x",
+          "cx"
+        ],
+        "optimization_level": 1,
+        "seed_transpiler": 42,
+        "approximation_degree": 1.0,
+        "coupling_map": null
+      },
+      "resources": {
+        "depth": 1104,
+        "total_gates": 1565,
+        "cz": 0,
+        "cx": 544,
+        "swap": 0,
+        "active_qubits": 9,
+        "width": 9,
+        "operation_counts": {
+          "rz": 618,
+          "sx": 403,
+          "cx": 544
+        }
+      },
+      "thresholding_seconds": 0.00010112499876413494,
+      "transpilation_seconds": 0.007557499993708916,
+      "validation_seconds": 0.13499479100573808,
+      "rss_baseline_mb": 493.875,
+      "rss_sampled_peak_mb": 493.921875,
+      "state_validation": {
+        "coherent_sector": {
+          "output_vector_l2_error": 0.15999990931560504,
+          "channel_trace_distance": 0.09345105896099642,
+          "sector_leakage_norm": 3.4710867442155886e-15
+        },
+        "first_occupation_basis_state": {
+          "output_vector_l2_error": 0.09261380912449302,
+          "channel_trace_distance": 0.029536357066759306,
+          "sector_leakage_norm": 4.277011200305624e-15
+        },
+        "ground_state": {
+          "output_vector_l2_error": 0.23109377057795627,
+          "channel_trace_distance": 0.08286479943711457,
+          "sector_leakage_norm": 3.6903713589898295e-15
+        }
+      },
+      "additional_ancillas": 0
+    },
+    {
+      "candidate": "A",
+      "coupling": "n_(0,up)",
+      "threshold": null,
+      "method": "exact fully-commuting-group Lie-Trotter",
+      "exact_pauli_terms": 2112,
+      "retained_pauli_terms": 2112,
+      "fully_commuting_group_count": 18,
+      "discarded_pauli_terms": 0,
+      "generator_dilation_frobenius_error": 1.3899774041505862e-14,
+      "generator_dilation_spectral_error": 4.245836513835633e-15,
+      "dt": 0.5,
+      "trotter_repetitions": 4,
+      "transpiler_settings": {
+        "qiskit_version": "2.6.2",
+        "basis_gates": [
+          "rz",
+          "sx",
+          "x",
+          "cx"
+        ],
+        "optimization_level": 1,
+        "seed_transpiler": 42,
+        "approximation_degree": 1.0,
+        "coupling_map": null
+      },
+      "resources": {
+        "depth": 41583,
+        "total_gates": 61566,
+        "cz": 0,
+        "cx": 17864,
+        "swap": 0,
+        "active_qubits": 9,
+        "width": 9,
+        "operation_counts": {
+          "rz": 25619,
+          "cx": 17864,
+          "sx": 18082,
+          "x": 1
+        }
+      },
+      "thresholding_seconds": 0.595177875002264,
+      "transpilation_seconds": 2.4401955409994116,
+      "validation_seconds": 3.962959625001531,
+      "rss_baseline_mb": 493.90625,
+      "rss_sampled_peak_mb": 1080.375,
+      "state_validation": {
+        "coherent_sector": {
+          "output_vector_l2_error": 0.004269236233796318,
+          "channel_trace_distance": 0.004240857165210506,
+          "sector_leakage_norm": 0.00024062571399925708
+        },
+        "first_occupation_basis_state": {
+          "output_vector_l2_error": 0.004908622089396775,
+          "channel_trace_distance": 0.004837102680976573,
+          "sector_leakage_norm": 0.0007040873494911098
+        },
+        "ground_state": {
+          "output_vector_l2_error": 0.004570928859137306,
+          "channel_trace_distance": 0.0045118442142583195,
+          "sector_leakage_norm": 0.00011755602737168876
+        }
+      },
+      "additional_ancillas": 0
+    },
+    {
+      "candidate": "B",
+      "coupling": "bond hopping (0,1), spin up",
+      "threshold": null,
+      "method": "exact fully-commuting-group Lie-Trotter",
+      "exact_pauli_terms": 3968,
+      "retained_pauli_terms": 3968,
+      "fully_commuting_group_count": 31,
+      "discarded_pauli_terms": 0,
+      "generator_dilation_frobenius_error": 3.4043081374281555e-13,
+      "generator_dilation_spectral_error": 1.6329570540157241e-13,
+      "dt": 0.5,
+      "trotter_repetitions": 4,
+      "transpiler_settings": {
+        "qiskit_version": "2.6.2",
+        "basis_gates": [
+          "rz",
+          "sx",
+          "x",
+          "cx"
+        ],
+        "optimization_level": 1,
+        "seed_transpiler": 42,
+        "approximation_degree": 1.0,
+        "coupling_map": null
+      },
+      "resources": {
+        "depth": 64716,
+        "total_gates": 92670,
+        "cz": 0,
+        "cx": 33626,
+        "swap": 0,
+        "active_qubits": 9,
+        "width": 9,
+        "operation_counts": {
+          "rz": 36412,
+          "sx": 22632,
+          "cx": 33626
+        }
+      },
+      "thresholding_seconds": 2.2418504170054803,
+      "transpilation_seconds": 10.523759957999573,
+      "validation_seconds": 6.073104041992337,
+      "rss_baseline_mb": 1080.390625,
+      "rss_sampled_peak_mb": 1388.6875,
+      "state_validation": {
+        "coherent_sector": {
+          "output_vector_l2_error": 0.012567412213268287,
+          "channel_trace_distance": 0.012353615030270082,
+          "sector_leakage_norm": 0.0006738744268115814
+        },
+        "first_occupation_basis_state": {
+          "output_vector_l2_error": 0.006055378505373198,
+          "channel_trace_distance": 0.006007377245473341,
+          "sector_leakage_norm": 0.0004620704648096858
+        },
+        "ground_state": {
+          "output_vector_l2_error": 0.01080401493259422,
+          "channel_trace_distance": 0.010164198001907251,
+          "sector_leakage_norm": 0.00012668902428292764
+        }
+      },
+      "additional_ancillas": 0
+    }
+  ],
+  "limitations": [
+    "Channel errors are evaluated on three deterministic inputs and are not worst-case channel bounds.",
+    "No device connectivity or hardware noise is included.",
+    "Low term counts do not imply low state-preparation or circuit depth for all representations."
+  ]
+}

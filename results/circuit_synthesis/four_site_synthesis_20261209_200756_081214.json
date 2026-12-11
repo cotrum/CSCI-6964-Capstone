@@ -1,0 +1,150 @@
+{
+  "experiment": "four-site representative filtered-jump circuit synthesis",
+  "model": {
+    "n_sites": 4,
+    "n_system_qubits": 8,
+    "n_ancilla_qubits": 1,
+    "n_up": 2,
+    "n_down": 2,
+    "t": 1.0,
+    "U": 4.0,
+    "dt": 0.5
+  },
+  "settings": {
+    "qiskit_version": "2.6.2",
+    "basis_gates": [
+      "rz",
+      "sx",
+      "x",
+      "cx"
+    ],
+    "optimization_level": 1,
+    "seed_transpiler": 42,
+    "trotter_method": "first-order Lie-Trotter",
+    "trotter_repetitions": 4,
+    "worker_wall_time_limit_seconds": 30,
+    "pauli_term_limit": 5000,
+    "representatives": {
+      "candidate_a_all_site_numbers": "site-0 spin-up number coupling n_(0,up)",
+      "candidate_b_original_plus_bonds": "nearest-neighbor (0,1) spin-up bond hopping coupling"
+    },
+    "register_order": "system q0..q7, ancilla q8 (most significant block index)"
+  },
+  "attempts": [
+    {
+      "status": "timeout",
+      "method": "generic_unitary_gate",
+      "candidate": "candidate_a_all_site_numbers",
+      "wall_time_limit_seconds": 30,
+      "elapsed_seconds": 30.032814958991366,
+      "last_reported_stage": "STAGE: validation_started",
+      "peak_rss_mb_observed": null,
+      "partial_resource_metrics": {
+        "active_qubits": 9,
+        "depth": 432649,
+        "gate_counts": {
+          "cx": 119383,
+          "rz": 381531,
+          "sx": 207534
+        },
+        "logical_qubits": 9,
+        "pauli_terms": null,
+        "peak_rss_mb": 463.75,
+        "swap_count": 0,
+        "total_gates": 708448,
+        "transpilation_seconds": 6.8421186250052415,
+        "transpiled_width": 9,
+        "two_qubit_gates": 119383
+      },
+      "stderr_tail": "STAGE: target_prepared\nSTAGE: generic_gate_created\nSTAGE: transpilation_started\nSTAGE: transpilation_complete\nMETRICS: {\"active_qubits\": 9, \"depth\": 432649, \"gate_counts\": {\"cx\": 119383, \"rz\": 381531, \"sx\": 207534}, \"logical_qubits\": 9, \"pauli_terms\": null, \"peak_rss_mb\": 463.75, \"swap_count\": 0, \"total_gates\": 708448, \"transpilation_seconds\": 6.8421186250052415, \"transpiled_width\": 9, \"two_qubit_gates\": 119383}\nSTAGE: validation_started\n",
+      "reason": "Isolated synthesis worker exceeded the declared wall-time limit."
+    },
+    {
+      "status": "timeout",
+      "method": "pauli_lie_trotter",
+      "candidate": "candidate_a_all_site_numbers",
+      "wall_time_limit_seconds": 30,
+      "elapsed_seconds": 30.04084179199708,
+      "last_reported_stage": "STAGE: validation_started",
+      "peak_rss_mb_observed": null,
+      "partial_resource_metrics": {
+        "active_qubits": 9,
+        "depth": 81421,
+        "gate_counts": {
+          "cx": 37544,
+          "rz": 60844,
+          "sx": 29605,
+          "x": 2
+        },
+        "logical_qubits": 9,
+        "pauli_terms": 2076,
+        "peak_rss_mb": 685.046875,
+        "swap_count": 0,
+        "total_gates": 127995,
+        "transpilation_seconds": 7.707156415999634,
+        "transpiled_width": 9,
+        "two_qubit_gates": 37544
+      },
+      "stderr_tail": "STAGE: target_prepared\nSTAGE: pauli_decomposition_started\nSTAGE: pauli_decomposition_complete terms=2076\nSTAGE: transpilation_started\nSTAGE: transpilation_complete\nMETRICS: {\"active_qubits\": 9, \"depth\": 81421, \"gate_counts\": {\"cx\": 37544, \"rz\": 60844, \"sx\": 29605, \"x\": 2}, \"logical_qubits\": 9, \"pauli_terms\": 2076, \"peak_rss_mb\": 685.046875, \"swap_count\": 0, \"total_gates\": 127995, \"transpilation_seconds\": 7.707156415999634, \"transpiled_width\": 9, \"two_qubit_gates\": 37544}\nSTAGE: validation_started\n",
+      "reason": "Isolated synthesis worker exceeded the declared wall-time limit."
+    },
+    {
+      "status": "timeout",
+      "method": "generic_unitary_gate",
+      "candidate": "candidate_b_original_plus_bonds",
+      "wall_time_limit_seconds": 30,
+      "elapsed_seconds": 30.01638820899825,
+      "last_reported_stage": "STAGE: validation_started",
+      "peak_rss_mb_observed": null,
+      "partial_resource_metrics": {
+        "active_qubits": 9,
+        "depth": 432649,
+        "gate_counts": {
+          "cx": 119383,
+          "rz": 381531,
+          "sx": 207534
+        },
+        "logical_qubits": 9,
+        "pauli_terms": null,
+        "peak_rss_mb": 473.9375,
+        "swap_count": 0,
+        "total_gates": 708448,
+        "transpilation_seconds": 5.939189750002697,
+        "transpiled_width": 9,
+        "two_qubit_gates": 119383
+      },
+      "stderr_tail": "STAGE: target_prepared\nSTAGE: generic_gate_created\nSTAGE: transpilation_started\nSTAGE: transpilation_complete\nMETRICS: {\"active_qubits\": 9, \"depth\": 432649, \"gate_counts\": {\"cx\": 119383, \"rz\": 381531, \"sx\": 207534}, \"logical_qubits\": 9, \"pauli_terms\": null, \"peak_rss_mb\": 473.9375, \"swap_count\": 0, \"total_gates\": 708448, \"transpilation_seconds\": 5.939189750002697, \"transpiled_width\": 9, \"two_qubit_gates\": 119383}\nSTAGE: validation_started\n",
+      "reason": "Isolated synthesis worker exceeded the declared wall-time limit."
+    },
+    {
+      "status": "timeout",
+      "method": "pauli_lie_trotter",
+      "candidate": "candidate_b_original_plus_bonds",
+      "wall_time_limit_seconds": 30,
+      "elapsed_seconds": 30.050709917006316,
+      "last_reported_stage": "STAGE: validation_started",
+      "peak_rss_mb_observed": null,
+      "partial_resource_metrics": {
+        "active_qubits": 9,
+        "depth": 174895,
+        "gate_counts": {
+          "cx": 79072,
+          "rz": 120893,
+          "sx": 58164,
+          "x": 4
+        },
+        "logical_qubits": 9,
+        "pauli_terms": 3904,
+        "peak_rss_mb": 1573.265625,
+        "swap_count": 0,
+        "total_gates": 258133,
+        "transpilation_seconds": 17.6640677920077,
+        "transpiled_width": 9,
+        "two_qubit_gates": 79072
+      },
+      "stderr_tail": "STAGE: target_prepared\nSTAGE: pauli_decomposition_started\nSTAGE: pauli_decomposition_complete terms=3904\nSTAGE: transpilation_started\nSTAGE: transpilation_complete\nMETRICS: {\"active_qubits\": 9, \"depth\": 174895, \"gate_counts\": {\"cx\": 79072, \"rz\": 120893, \"sx\": 58164, \"x\": 4}, \"logical_qubits\": 9, \"pauli_terms\": 3904, \"peak_rss_mb\": 1573.265625, \"swap_count\": 0, \"total_gates\": 258133, \"transpilation_seconds\": 17.6640677920077, \"transpiled_width\": 9, \"two_qubit_gates\": 79072}\nSTAGE: validation_started\n",
+      "reason": "Isolated synthesis worker exceeded the declared wall-time limit."
+    }
+  ],
+  "scope_note": "One representative jump per coupling candidate; not every channel was synthesized."
+}
